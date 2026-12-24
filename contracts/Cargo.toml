@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = ["relayer", "agent"]
+# LayerZero's Stellar crates come from npm (`npm run resolve`) and live here as plain path deps.
+exclude = ["dependencies"]
+
+[workspace.dependencies]
+soroban-sdk = { version = "=25.1.1", features = ["hazmat-address", "hazmat-crypto"] }
+soroban-sdk-macros = "=25.1.1"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true

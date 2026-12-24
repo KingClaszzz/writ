@@ -1,0 +1,18 @@
+{
+  "name": "writ-stellar-contracts",
+  "private": true,
+  "description": "Pulls LayerZero's Stellar crates (not on crates.io) into ./dependencies",
+  "scripts": {
+    "resolve": "build-utils-rust resolve && node fix-paths.mjs"
+  },
+  "dependencies": {
+    "@layerzerolabs/common-utils-macros-stellar-contracts": "4.0.28",
+    "@layerzerolabs/common-utils-stellar-contracts": "4.0.28",
+    "@layerzerolabs/oapp-macros-stellar-contracts": "4.0.28",
+    "@layerzerolabs/oapp-stellar-contracts": "4.0.28",
+    "@layerzerolabs/protocol-stellar-v2": "4.0.28"
+  },
+  "devDependencies": {
+    "@layerzerolabs/build-utils-rust": "4.0.28"
+  }
+}

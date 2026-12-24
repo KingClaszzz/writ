@@ -1,0 +1,910 @@
+[
+  {
+    "id": "accept-ownership-1797931642353",
+    "action": "accept-ownership",
+    "lane": "OWNERSHIP",
+    "description": "Accept admin of the Curve factory on Stellar testnet",
+    "veto": false,
+    "relayer": "CAYZJXB5GWSAS6DMSBQVI6BARA4N62KDSPCBWXTVYXD5Z6KKAJQ22AC5",
+    "broadcaster": "0xc0aBaB083E195A790fcB5D74b15C0ad5DC148924",
+    "startedAt": "2026-12-22T09:27:22.353Z",
+    "evm": {
+      "governor": "0x5Db0aF3c9175D4599788F013939D92453B9F9873",
+      "proposalId": "21149654171974100971988844025662878222270173478543504145545329885979683617654",
+      "proposeTx": "0x33f87d77c117baf0f3e636d77b23d140b7079df8a26ebc10cdafe7caef38d786",
+      "voteTx": "0xa2107ae0cc382ff42dbaa9fc922f60d591d5598116df47f37bfaa5c09abafe93",
+      "executeTx": "0x359502c1ed8540121bdcc316195c7bed8b3409afc65210b05b55684ddeafd2b7",
+      "feePaidEth": "0.000082285219174233",
+      "block": 339889733,
+      "sentAt": "2026-12-22T09:31:44.000Z"
+    },
+    "lz": {
+      "guid": "0x99b3b73f85a7724fea3d3f8cbcc73548054caeab7e10e4d1bf39219e0ef25cd8",
+      "status": "DELIVERED",
+      "dstTx": "1d6c10f7f560ada5abdb21b5f7bb77ed1b11c7ab4a926bfbdbaa742b8e0dc81d",
+      "dstStatus": "SUCCEEDED"
+    },
+    "stellar": {
+      "queuedAt": "2026-12-22T09:32:22.000Z",
+      "queuedLedger": 6381657,
+      "status": "Executed",
+      "reason": 0,
+      "eta": "2026-12-22T09:47:22.000Z",
+      "executeTx": "1cdcc22744082b6f0cc5c640532f58c4c60b0029d016f201fe204bd73932238e",
+      "executeLedger": 6381840,
+      "doneAt": "2026-12-22T09:47:37.000Z"
+    },
+    "before": {
+      "ledger": 6381838,
+      "readAt": "2026-12-22T09:47:31.302Z",
+      "pool": {
+        "fee": "500000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9999400084"
+      },
+      "factory": {
+        "admin": "GBHAXOG63GR75ZSFP3PV3ZBCR7LSZYWL7JEAJ5LAED7KUEMZZMVUVNLA",
+        "futureAdmin": {
+          "admin": "CABR2L5JCLGGF77JA7JEDH2ADU535Q36F6ZQA67PUKM5YRGFRNSBMXGP",
+          "deadline": "1798187701"
+        }
+      }
+    },
+    "nonce": "0",
+    "bodyHash": "0x47b242f8fce99c8537f2864cbefa3e14a231a2395d6c51c2c20f117087581d48",
+    "deadline": "1798536704",
+    "after": {
+      "ledger": 6381840,
+      "readAt": "2026-12-22T09:47:38.840Z",
+      "pool": {
+        "fee": "500000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9999400084"
+      },
+      "factory": {
+        "admin": "CABR2L5JCLGGF77JA7JEDH2ADU535Q36F6ZQA67PUKM5YRGFRNSBMXGP",
+        "futureAdmin": null
+      }
+    },
+    "finishedAt": "2026-12-22T09:47:38.841Z"
+  },
+  {
+    "id": "set-fee-1797933594850",
+    "action": "set-fee",
+    "lane": "PARAMETER",
+    "description": "Set pool fee to 1000000 and off-peg multiplier to 200000000000",
+    "veto": false,
+    "relayer": "CAYZJXB5GWSAS6DMSBQVI6BARA4N62KDSPCBWXTVYXD5Z6KKAJQ22AC5",
+    "broadcaster": "0xc0aBaB083E195A790fcB5D74b15C0ad5DC148924",
+    "startedAt": "2026-12-22T09:59:54.850Z",
+    "evm": {
+      "governor": "0x3A5b7471D366aae9d88616E6bf84a958000014c8",
+      "proposalId": "112774898580793324500927859564642866694669907954483946023539156158204619467112",
+      "proposeTx": "0xd4fc61bfc206ba6364a442abb4bc3faaca8c1c7570e97d6637ff2f31e42d183a",
+      "voteTx": "0xe8710f7415e77c87e17cc706decd95fbfab9bdd4249b9d57cba72df42cfa64d7",
+      "executeTx": "0xce036f429686174055b0756bcf9404ec9d60d566b8dcac3a072a4530fbd57ac3",
+      "feePaidEth": "0.00008228882201023",
+      "block": 339896518,
+      "sentAt": "2026-12-22T10:02:28.000Z"
+    },
+    "lz": {
+      "guid": "0xb2c9460bb6011b20e05ff1f19abb3229e3548b6596817773c2a590a24d2747bf",
+      "deliveredBy": "npm run deliver",
+      "deliverTx": "f9e2eb37b42eaa04522074ef79237217d2ef0dcdfb8e30ebe2605554f6a556bb",
+      "status": "DELIVERED",
+      "dstTx": "f9e2eb37b42eaa04522074ef79237217d2ef0dcdfb8e30ebe2605554f6a556bb",
+      "dstStatus": "SUCCEEDED"
+    },
+    "stellar": {
+      "queuedAt": "2026-12-23T02:01:47.000Z",
+      "queuedLedger": 6393530,
+      "status": "Executed",
+      "reason": 0,
+      "eta": "2026-12-23T02:06:47.000Z",
+      "executeTx": "2ec663151e3b5c3bc7594da0f4ef4d62e40ddeba6e4e280ab21d37dbd875eb20",
+      "executeLedger": 6393593,
+      "doneAt": "2026-12-23T02:07:02.000Z"
+    },
+    "before": {
+      "ledger": 6393591,
+      "readAt": "2026-12-23T02:06:56.555Z",
+      "pool": {
+        "fee": "500000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9999400084"
+      },
+      "factory": {
+        "admin": "CABR2L5JCLGGF77JA7JEDH2ADU535Q36F6ZQA67PUKM5YRGFRNSBMXGP",
+        "futureAdmin": null
+      }
+    },
+    "nonce": "0",
+    "bodyHash": "0xd8500878b6958c2b1da5556356e0613d1c61da50b3ffb177a9b6ae071d935ca4",
+    "deadline": "1798538548",
+    "after": {
+      "ledger": 6393593,
+      "readAt": "2026-12-23T02:07:04.227Z",
+      "pool": {
+        "fee": "1000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9998900077"
+      },
+      "factory": {
+        "admin": "CABR2L5JCLGGF77JA7JEDH2ADU535Q36F6ZQA67PUKM5YRGFRNSBMXGP",
+        "futureAdmin": null
+      }
+    },
+    "finishedAt": "2026-12-23T02:07:04.227Z"
+  },
+  {
+    "id": "refuse-scope-1797992287792",
+    "action": "refuse-scope",
+    "lane": "PARAMETER",
+    "description": "PARAMETER lane asks to move the factory admin (outside its scope)",
+    "veto": false,
+    "relayer": "CAYZJXB5GWSAS6DMSBQVI6BARA4N62KDSPCBWXTVYXD5Z6KKAJQ22AC5",
+    "broadcaster": "0xc0aBaB083E195A790fcB5D74b15C0ad5DC148924",
+    "startedAt": "2026-12-23T02:18:07.792Z",
+    "evm": {
+      "governor": "0x3A5b7471D366aae9d88616E6bf84a958000014c8",
+      "proposalId": "76747507617850243240965853187222120574824272492908090432288789767748282642192",
+      "proposeTx": "0xb6ac9b8f41cbbd90ab818ab4a2a5b5cfc9520a823f9125ae3c4a457ee26d3dc6",
+      "voteTx": "0x2ab63f4e15b8e05eda2632a447ccc0a215ddda03b595daacc83556025a77c512",
+      "executeTx": "0xa4a575005036f804b874dbfc2f92297d660dc04aed2cdee5cf00e4892424de0e",
+      "feePaidEth": "0.000082293625791562",
+      "block": 340114354,
+      "sentAt": "2026-12-23T02:20:34.000Z"
+    },
+    "lz": {
+      "guid": "0x9a6ad9b657122f3e61431e56edcfdce3b2c379cfbe98d3c3e6238232e30d33c9",
+      "status": "DELIVERED",
+      "dstTx": "4a984c0061beeb130e239dcfd3f30c80e2acc96bfe5e9a3e70845309f8e0d948",
+      "dstStatus": "SUCCEEDED"
+    },
+    "stellar": {
+      "queuedAt": "2026-12-23T02:21:07.000Z",
+      "queuedLedger": 6393762,
+      "status": "Rejected",
+      "reason": 108,
+      "eta": "2026-12-23T02:26:07.000Z",
+      "doneAt": "2026-12-23T02:21:07.000Z"
+    },
+    "before": {
+      "ledger": 6393726,
+      "readAt": "2026-12-23T02:18:08.570Z",
+      "pool": {
+        "fee": "1000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9998900077"
+      },
+      "factory": {
+        "admin": "CABR2L5JCLGGF77JA7JEDH2ADU535Q36F6ZQA67PUKM5YRGFRNSBMXGP",
+        "futureAdmin": null
+      }
+    },
+    "nonce": "2",
+    "bodyHash": "0x1b6ca295e50ae8342ec0e9670a0f9dbe406a753cd4a2a0ffdb6fd01e8d32e84c",
+    "deadline": "1798597234",
+    "after": {
+      "ledger": 6393762,
+      "readAt": "2026-12-23T02:21:11.059Z",
+      "pool": {
+        "fee": "1000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9998900077"
+      },
+      "factory": {
+        "admin": "CABR2L5JCLGGF77JA7JEDH2ADU535Q36F6ZQA67PUKM5YRGFRNSBMXGP",
+        "futureAdmin": null
+      }
+    },
+    "finishedAt": "2026-12-23T02:21:11.059Z"
+  },
+  {
+    "id": "refuse-body-1797992513340",
+    "action": "refuse-body",
+    "lane": "PARAMETER",
+    "description": "Body that is not valid XDR",
+    "veto": false,
+    "relayer": "CAYZJXB5GWSAS6DMSBQVI6BARA4N62KDSPCBWXTVYXD5Z6KKAJQ22AC5",
+    "broadcaster": "0xc0aBaB083E195A790fcB5D74b15C0ad5DC148924",
+    "startedAt": "2026-12-23T02:21:53.340Z",
+    "evm": {
+      "governor": "0x3A5b7471D366aae9d88616E6bf84a958000014c8",
+      "proposalId": "98637542801220260157219334483073704665764114054730152373767430517535480944708",
+      "proposeTx": "0x7ba5cccc3b44c1fe4d95d8590d90b16ca0b804e1316c26b2979735df517df2d5",
+      "voteTx": "0xeb5b6e8de757c72c3508b16583a79a63dc036536ea4c8a22043ed4e226da5037",
+      "executeTx": "0xebf4e0805c7700682297ef71a9f844d5ee23a58eda3ae0989e8673084b1cadbc",
+      "feePaidEth": "0.000082266004048906",
+      "block": 340115198,
+      "sentAt": "2026-12-23T02:24:33.000Z"
+    },
+    "lz": {
+      "guid": "0xc1c7bcd626e6c1dbbce01104cd05d726339e3836404f153a39dd0a7eb7cb53d8",
+      "status": "DELIVERED",
+      "dstTx": "d242b31bf734124e21145579920533ab803029403209c587cad6c3f38c1bbb02",
+      "dstStatus": "SUCCEEDED"
+    },
+    "stellar": {
+      "queuedAt": "2026-12-23T02:25:02.000Z",
+      "queuedLedger": 6393809,
+      "status": "Rejected",
+      "reason": 109,
+      "eta": "2026-12-23T02:30:02.000Z",
+      "doneAt": "2026-12-23T02:25:02.000Z"
+    },
+    "before": {
+      "ledger": 6393771,
+      "readAt": "2026-12-23T02:21:54.575Z",
+      "pool": {
+        "fee": "1000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9998900077"
+      },
+      "factory": {
+        "admin": "CABR2L5JCLGGF77JA7JEDH2ADU535Q36F6ZQA67PUKM5YRGFRNSBMXGP",
+        "futureAdmin": null
+      }
+    },
+    "nonce": "3",
+    "bodyHash": "0x91d4e83524e384fc9d8acc94ebd6fe2fdefd39cc491a581f5c4b111667094a66",
+    "deadline": "1798597473",
+    "after": {
+      "ledger": 6393812,
+      "readAt": "2026-12-23T02:25:18.621Z",
+      "pool": {
+        "fee": "1000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9998900077"
+      },
+      "factory": {
+        "admin": "CABR2L5JCLGGF77JA7JEDH2ADU535Q36F6ZQA67PUKM5YRGFRNSBMXGP",
+        "futureAdmin": null
+      }
+    },
+    "finishedAt": "2026-12-23T02:25:18.621Z"
+  },
+  {
+    "id": "veto-1797992763900",
+    "action": "veto",
+    "lane": "PARAMETER",
+    "description": "Set pool fee to 40000000 (the guardian will cancel this one)",
+    "veto": true,
+    "relayer": "CAYZJXB5GWSAS6DMSBQVI6BARA4N62KDSPCBWXTVYXD5Z6KKAJQ22AC5",
+    "broadcaster": "0xc0aBaB083E195A790fcB5D74b15C0ad5DC148924",
+    "startedAt": "2026-12-23T02:26:03.900Z",
+    "evm": {
+      "governor": "0x3A5b7471D366aae9d88616E6bf84a958000014c8",
+      "proposalId": "31513222688031386499008143147544665938232149471908464430555849090831772331636",
+      "proposeTx": "0x33c0d129c5a0d7adc4bae7602d90e4a600fa51369e61224ad36fccb1fc1ac21f",
+      "voteTx": "0xfba6f5f881755b4691afa79cb284032920c6854c831e72e528ce7bb4bfcfe29b",
+      "executeTx": "0xcfd2f1724ecf9d88f629cea0b6131ad3954ee5d5096e17379a29bd6e1b83dc45",
+      "feePaidEth": "0.00008228882201023",
+      "block": 340116081,
+      "sentAt": "2026-12-23T02:28:37.000Z"
+    },
+    "lz": {
+      "guid": "0x4580a07accdde98aa68d65398b4a87c63cf3310b396a8eefc720ff32ee54024c",
+      "status": "DELIVERED",
+      "dstTx": "7faffcb701487bc5063b6db4f6dc8ce86a8427ab2fd867ca364802ad088aea96",
+      "dstStatus": "SUCCEEDED"
+    },
+    "stellar": {
+      "queuedAt": "2026-12-23T02:28:57.000Z",
+      "queuedLedger": 6393856,
+      "status": "Cancelled",
+      "reason": 0,
+      "eta": "2026-12-23T02:33:57.000Z",
+      "cancelTx": "ab85f187ea144e41cc9d200bede4b901edab6f8cf2ff8f5378aa0bda0f934022",
+      "cancelLedger": 6393857,
+      "doneAt": "2026-12-23T02:29:02.000Z"
+    },
+    "before": {
+      "ledger": 6393821,
+      "readAt": "2026-12-23T02:26:04.677Z",
+      "pool": {
+        "fee": "1000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9998900077"
+      },
+      "factory": {
+        "admin": "CABR2L5JCLGGF77JA7JEDH2ADU535Q36F6ZQA67PUKM5YRGFRNSBMXGP",
+        "futureAdmin": null
+      }
+    },
+    "nonce": "4",
+    "bodyHash": "0xc5b4fbd09dda7af29b9beb124982b347a0f954fde2301497eeb124ff86cab697",
+    "deadline": "1798597717",
+    "after": {
+      "ledger": 6393857,
+      "readAt": "2026-12-23T02:29:04.073Z",
+      "pool": {
+        "fee": "1000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9998900077"
+      },
+      "factory": {
+        "admin": "CABR2L5JCLGGF77JA7JEDH2ADU535Q36F6ZQA67PUKM5YRGFRNSBMXGP",
+        "futureAdmin": null
+      }
+    },
+    "finishedAt": "2026-12-23T02:29:04.073Z"
+  },
+  {
+    "id": "move-admin-1797998126953",
+    "action": "move-admin",
+    "lane": "OWNERSHIP",
+    "description": "Propose CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE as the next admin of the Curve factory",
+    "veto": false,
+    "relayer": "CAYZJXB5GWSAS6DMSBQVI6BARA4N62KDSPCBWXTVYXD5Z6KKAJQ22AC5",
+    "broadcaster": "0xc0aBaB083E195A790fcB5D74b15C0ad5DC148924",
+    "startedAt": "2026-12-23T03:55:26.953Z",
+    "evm": {
+      "governor": "0x5Db0aF3c9175D4599788F013939D92453B9F9873",
+      "proposalId": "7360008991789757919199430914798240223099228593250115189368142161053263955624",
+      "proposeTx": "0xbafb9535b0101b9c1554fd0bc4ea987453742088620ec8bd3a0041a0ee7f57a6",
+      "voteTx": "0xec3b11aa3de24c518549aa5ddbc4155f6f01943298811f6a5e5ca59e43928a9d",
+      "executeTx": "0x5097c8972291155212e4357ffa8b336c8bf4dcfd00e44ceab0728b0560abd74b",
+      "feePaidEth": "0.000082293025318896",
+      "block": 340135995,
+      "sentAt": "2026-12-23T03:59:07.000Z"
+    },
+    "lz": {
+      "guid": "0x966bf7e024d1841dc8f2dda296ed824eecf8c59907139174e88742a27e6b5923",
+      "status": "DELIVERED",
+      "dstTx": "07ebeada1a782e4ff918d38fc238eda8303e82649882e234c2f90fe45973e825",
+      "dstStatus": "SUCCEEDED"
+    },
+    "stellar": {
+      "queuedAt": "2026-12-23T03:59:33.000Z",
+      "queuedLedger": 6394943,
+      "status": "Executed",
+      "reason": 0,
+      "eta": "2026-12-23T04:14:33.000Z",
+      "executeTx": "e560ba3aeaf2afa67b287d30b3762b240d0a5a04a8c593aaf03a6bb2d9138c54",
+      "executeLedger": 6395126,
+      "doneAt": "2026-12-23T04:14:48.000Z"
+    },
+    "before": {
+      "ledger": 6395124,
+      "readAt": "2026-12-23T04:14:41.846Z",
+      "pool": {
+        "fee": "1000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9998900077"
+      },
+      "factory": {
+        "admin": "CABR2L5JCLGGF77JA7JEDH2ADU535Q36F6ZQA67PUKM5YRGFRNSBMXGP",
+        "futureAdmin": null
+      }
+    },
+    "nonce": "1",
+    "bodyHash": "0x0289a8a1e9dea4108d38a3d939e69d2cf85bf675b5e5390003c44ecb38d98b14",
+    "deadline": "1798603147",
+    "after": {
+      "ledger": 6395126,
+      "readAt": "2026-12-23T04:14:48.985Z",
+      "pool": {
+        "fee": "1000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9998900077"
+      },
+      "factory": {
+        "admin": "CABR2L5JCLGGF77JA7JEDH2ADU535Q36F6ZQA67PUKM5YRGFRNSBMXGP",
+        "futureAdmin": {
+          "admin": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+          "deadline": "1798257326"
+        }
+      }
+    },
+    "finishedAt": "2026-12-23T04:14:48.985Z"
+  },
+  {
+    "id": "take-over-1797999340258",
+    "action": "take-over",
+    "lane": "OWNERSHIP",
+    "description": "Accept admin of the Curve factory and send its admin fees to the Writ Agent",
+    "veto": false,
+    "relayer": "CBXTO6EDTB734X6KBJVWQGKWMOHEMO3ZRVJRK2IJDKSP7EDTEFNANRG6",
+    "broadcaster": "0x13A7fC982F215042b0dF6cE01F729CC6fC4ab20E",
+    "startedAt": "2026-12-23T04:15:40.258Z",
+    "evm": {
+      "governor": "0xa2A35416a1BF1d91905Df739ec4d811A72811Fe4",
+      "proposalId": "17245890336473415496337613941860349588132300525231002819434454113021127966583",
+      "proposeTx": "0x1e26d7a5403079dae1355a38ced21f6405e2bd01ba225aa3d006421d27988e6e",
+      "voteTx": "0xa20c21b7b9eea4b2b2491a1faeeee4149e071a2d96038c7f010ca4e90d9fbe41",
+      "executeTx": "0xa46564abba439637f0016175a66401fe3c7caa0c0e8e35a6ba34d946e9e66a56",
+      "feePaidEth": "0.000082310439026223",
+      "block": 340140277,
+      "sentAt": "2026-12-23T04:19:07.000Z"
+    },
+    "lz": {
+      "guid": "0x6e20867bedb20db75cf6de20735c97908b59de0677d591eaa07f30f8054bffce",
+      "status": "DELIVERED",
+      "dstTx": "42de5cfaa409a57be52b17e058279fcfb2d41d8340af967ed680b0591d839b26",
+      "dstStatus": "SUCCEEDED"
+    },
+    "stellar": {
+      "queuedAt": "2026-12-23T04:19:38.000Z",
+      "queuedLedger": 6395184,
+      "status": "Executed",
+      "reason": 0,
+      "eta": "2026-12-23T04:34:38.000Z",
+      "executeTx": "fa947b887d21d23a67cae019d490e5ab4ab65fc714da7359421a1ab50f2fbaf6",
+      "executeLedger": 6395367,
+      "doneAt": "2026-12-23T04:34:53.000Z"
+    },
+    "before": {
+      "ledger": 6395365,
+      "readAt": "2026-12-23T04:34:47.013Z",
+      "pool": {
+        "fee": "1000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9998900077"
+      },
+      "factory": {
+        "admin": "CABR2L5JCLGGF77JA7JEDH2ADU535Q36F6ZQA67PUKM5YRGFRNSBMXGP",
+        "feeReceiver": "GBHAXOG63GR75ZSFP3PV3ZBCR7LSZYWL7JEAJ5LAED7KUEMZZMVUVNLA",
+        "futureAdmin": {
+          "admin": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+          "deadline": "1798257326"
+        }
+      }
+    },
+    "nonce": "0",
+    "bodyHash": "0xf517705ed56ff23629aa98ddc42dfa1dd651147bd66ed58886a51cd820940473",
+    "deadline": "1798604347",
+    "after": {
+      "ledger": 6395367,
+      "readAt": "2026-12-23T04:34:54.551Z",
+      "pool": {
+        "fee": "1000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9998900077"
+      },
+      "factory": {
+        "admin": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "feeReceiver": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "futureAdmin": null
+      }
+    },
+    "finishedAt": "2026-12-23T04:34:54.551Z"
+  },
+  {
+    "id": "set-fee-1798000603202",
+    "action": "set-fee",
+    "lane": "PARAMETER",
+    "description": "Set pool fee to 2000000 and off-peg multiplier to 200000000000",
+    "veto": false,
+    "relayer": "CBXTO6EDTB734X6KBJVWQGKWMOHEMO3ZRVJRK2IJDKSP7EDTEFNANRG6",
+    "broadcaster": "0x13A7fC982F215042b0dF6cE01F729CC6fC4ab20E",
+    "startedAt": "2026-12-23T04:36:43.202Z",
+    "evm": {
+      "governor": "0x0853C3467A7EDDbA382e7FD82767f64476E216Fc",
+      "proposalId": "19462399403645586833352941097704078659551181438261487923621783698130506962889",
+      "proposeTx": "0xbdb94b473b19cadf295fd657003004d23f3877e299149a50cbb13857165a2201",
+      "voteTx": "0x5f299c6ccc806e094b3ac82119df504c9982af8f65760893f40bc54d8c5e8c54",
+      "executeTx": "0x10478062e08e193e208ba2b1028a184fec9e7e1698c3d920691d98a2af1df6bb",
+      "feePaidEth": "0.00008228882201023",
+      "block": 340144622,
+      "sentAt": "2026-12-23T04:39:22.000Z"
+    },
+    "lz": {
+      "guid": "0xb260c4ec0fd0758be0f52ade2772e3c483649e2d7a0e1dab986df80ce1d05572",
+      "status": "DELIVERED",
+      "dstTx": "c517e17e70fbdb8e514607d55853e9516379db1cef49c9b3c47e0643956efcd0",
+      "dstStatus": "SUCCEEDED"
+    },
+    "stellar": {
+      "queuedAt": "2026-12-23T04:39:58.000Z",
+      "queuedLedger": 6395428,
+      "status": "Executed",
+      "reason": 0,
+      "eta": "2026-12-23T04:44:58.000Z",
+      "executeTx": "fe0bbca10025d893cff4debba538c1d7bff7c77fd8f6847c8f5e021af4352e44",
+      "executeLedger": 6395491,
+      "doneAt": "2026-12-23T04:45:13.000Z"
+    },
+    "before": {
+      "ledger": 6395489,
+      "readAt": "2026-12-23T04:45:07.573Z",
+      "pool": {
+        "fee": "1000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9998900482"
+      },
+      "factory": {
+        "admin": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "feeReceiver": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "futureAdmin": null
+      }
+    },
+    "nonce": "0",
+    "bodyHash": "0x0c9f0e884dd676b5ba840a78914ea671a0601d960155a9681525dd129ffe8548",
+    "deadline": "1798087162",
+    "after": {
+      "ledger": 6395491,
+      "readAt": "2026-12-23T04:45:14.906Z",
+      "pool": {
+        "fee": "2000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9997900468"
+      },
+      "factory": {
+        "admin": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "feeReceiver": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "futureAdmin": null
+      }
+    },
+    "finishedAt": "2026-12-23T04:45:14.906Z"
+  },
+  {
+    "id": "ramp-a-1797991651242",
+    "action": "ramp-a",
+    "lane": "PARAMETER",
+    "description": "Ramp pool A to 1500 by 2026-12-25T02:07:31.000Z",
+    "veto": false,
+    "relayer": "CAYZJXB5GWSAS6DMSBQVI6BARA4N62KDSPCBWXTVYXD5Z6KKAJQ22AC5",
+    "broadcaster": "0xc0aBaB083E195A790fcB5D74b15C0ad5DC148924",
+    "startedAt": "2026-12-23T02:07:31.242Z",
+    "evm": {
+      "governor": "0x3A5b7471D366aae9d88616E6bf84a958000014c8",
+      "proposalId": "5676411799184388470206934912193382354569787614452035740163200782360877111157",
+      "proposeTx": "0x7912069edd5e59763fc21e47a39b4d96ecbec70da4e27982e545ab76dbd031d1",
+      "voteTx": "0x5a863a75cabd22dd5109439d32e14d018af5f0b6d9249ecbd4c9347a03275205",
+      "executeTx": "0xc01f1febc01d9adf833385ae63d22b37ed1f6344d91a1c8828c2e17f2c03a834",
+      "feePaidEth": "0.000082287020592232",
+      "block": 340111987,
+      "sentAt": "2026-12-23T02:10:04.000Z"
+    },
+    "lz": {
+      "guid": "0x9383873a8d72920d9634c2aa44a6dc0243891827f32d80a3bc3194bca8dc29fb",
+      "status": "DELIVERED",
+      "dstTx": "72252f57f9f13feb74e57cee3b274cc4958a93bbca4d60c095aa186ebdfb14d9",
+      "dstStatus": "SUCCEEDED"
+    },
+    "stellar": {
+      "queuedAt": "2026-12-23T02:10:32.000Z",
+      "queuedLedger": 6393635,
+      "status": "Queued",
+      "reason": 0,
+      "eta": "2026-12-23T02:15:32.000Z",
+      "executeError": "Error: simulation failed: HostError: Error(Auth, InvalidAction)",
+      "doneAt": null
+    },
+    "before": {
+      "ledger": 6395500,
+      "readAt": "2026-12-23T04:45:58.891Z",
+      "pool": {
+        "fee": "2000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9997900468"
+      },
+      "factory": {
+        "admin": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "feeReceiver": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "futureAdmin": null
+      }
+    },
+    "nonce": "1",
+    "bodyHash": "0x5681773f87cc3c55a905e642459193db46cb771bcdede6242373864cd8a9cc26",
+    "deadline": "1798596604",
+    "after": {
+      "ledger": 6395513,
+      "readAt": "2026-12-23T04:47:04.728Z",
+      "pool": {
+        "fee": "2000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9997900468"
+      },
+      "factory": {
+        "admin": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "feeReceiver": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "futureAdmin": null
+      }
+    },
+    "finishedAt": "2026-12-23T04:47:04.728Z"
+  },
+  {
+    "id": "move-admin-1798005002163",
+    "action": "move-admin",
+    "lane": "OWNERSHIP",
+    "description": "Propose CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F as the next admin of the Curve factory",
+    "veto": false,
+    "relayer": "CBXTO6EDTB734X6KBJVWQGKWMOHEMO3ZRVJRK2IJDKSP7EDTEFNANRG6",
+    "broadcaster": "0x13A7fC982F215042b0dF6cE01F729CC6fC4ab20E",
+    "startedAt": "2026-12-23T05:50:02.163Z",
+    "evm": {
+      "governor": "0xa2A35416a1BF1d91905Df739ec4d811A72811Fe4",
+      "proposalId": "48048779882109911873899484300344603332563079188465658723324519585415045499118",
+      "proposeTx": "0x0d98bcf6ba956143877588d827b043a34fc7eb8e2e37b713810dc519dcdc53cb",
+      "voteTx": "0xe59b322bede451658703f74dcac246aabac7e49a587023e4ca6c96c5690bafe6",
+      "executeTx": "0xce5e210fe5ae3f23c21610108da6800666e5965462cb4c99a937deedaf4d8dc3",
+      "feePaidEth": "0.000082293025318896",
+      "block": 340160373,
+      "sentAt": "2026-12-23T05:53:24.000Z"
+    },
+    "lz": {
+      "guid": "0x62f4056c3670985549be02f36fefb15a92d0875329162ea226b30c6cfd3eff3f",
+      "status": "DELIVERED",
+      "dstTx": "9634ecfaf7ed37026d1b9049a9424d62b295efcdc3fb912b6610b894078368b8",
+      "dstStatus": "SUCCEEDED"
+    },
+    "stellar": {
+      "queuedAt": "2026-12-23T05:54:43.000Z",
+      "queuedLedger": 6396325,
+      "status": "Executed",
+      "reason": 0,
+      "eta": "2026-12-23T06:09:43.000Z",
+      "executeTx": "217a45e7acca3a96f3da7afddf877cc247a156d7123938e5a92610367e27c31b",
+      "executeLedger": 6396508,
+      "doneAt": "2026-12-23T06:09:58.000Z"
+    },
+    "before": {
+      "ledger": 6396506,
+      "readAt": "2026-12-23T06:09:52.647Z",
+      "pool": {
+        "fee": "2000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9997900468"
+      },
+      "factory": {
+        "admin": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "feeReceiver": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "futureAdmin": null
+      }
+    },
+    "nonce": "1",
+    "bodyHash": "0xcb3b54087f7985015da8fa0df9ba7ef53cbb75330b0b6243ecbb1c41496dabcb",
+    "deadline": "1798610004",
+    "after": {
+      "ledger": 6396508,
+      "readAt": "2026-12-23T06:09:59.788Z",
+      "pool": {
+        "fee": "2000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9997900468"
+      },
+      "factory": {
+        "admin": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "feeReceiver": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "futureAdmin": {
+          "admin": "CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F",
+          "deadline": "1798264202"
+        }
+      }
+    },
+    "finishedAt": "2026-12-23T06:09:59.788Z"
+  },
+  {
+    "id": "take-over-1798006490078",
+    "action": "take-over",
+    "lane": "OWNERSHIP",
+    "description": "Accept admin of the Curve factory and send its admin fees to the Writ Agent",
+    "veto": false,
+    "relayer": "CACB6HW4SYUD2TAYC4LWT4VEICTXWOWM2HRGJDWXXGVGJ44PSN3QYLAQ",
+    "broadcaster": "0x4Fb9d371E52aB8BcD04B02B867E3e010B72d8F67",
+    "startedAt": "2026-12-23T06:14:50.078Z",
+    "evm": {
+      "governor": "0xcA159A3D9e5fD2056032b47ea9e3B0423af19149",
+      "proposalId": "79343612342286677262701620402977230347663650601953483647080656941402604841600",
+      "proposeTx": "0xe1eb8751a8d4089165429762e4e642beafdf83043ad835af048d934dff07565a",
+      "voteTx": "0xe7e5de007c42037614ffc88d8bd34ccc5c28aec4883f488df5ab7cb44798b326",
+      "executeTx": "0xfe986684ec0805aeab0cb4b76d14182f5b218ebbd511d778eea907adba406ad9",
+      "feePaidEth": "0.000082310439026223",
+      "block": 340165577,
+      "sentAt": "2026-12-23T06:18:37.000Z"
+    },
+    "lz": {
+      "guid": "0x4b5c6e8da422db84248f0973a4729e3f1c69ad7e567d5db6adeb65c52fa6b0bb",
+      "deliveredBy": "npm run deliver",
+      "deliverTx": "f7a79d6f8f8c31dc941ffc5dd4f2c508e7d7d5a9ac718869a049a2bc93009826",
+      "status": "DELIVERED",
+      "dstTx": "f7a79d6f8f8c31dc941ffc5dd4f2c508e7d7d5a9ac718869a049a2bc93009826",
+      "dstStatus": "SUCCEEDED"
+    },
+    "stellar": {
+      "queuedAt": "2026-12-23T06:35:18.000Z",
+      "queuedLedger": 6396812,
+      "status": "Executed",
+      "reason": 0,
+      "eta": "2026-12-23T06:50:18.000Z",
+      "executeTx": "dd5a700b0ef49be73b2acebde74427463ab7ea91204c215901268567424669fd",
+      "executeLedger": 6396995,
+      "doneAt": "2026-12-23T06:50:33.000Z"
+    },
+    "before": {
+      "ledger": 6396993,
+      "readAt": "2026-12-23T06:50:27.673Z",
+      "pool": {
+        "fee": "2000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9997900468"
+      },
+      "factory": {
+        "admin": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "feeReceiver": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+        "futureAdmin": {
+          "admin": "CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F",
+          "deadline": "1798264202"
+        }
+      }
+    },
+    "nonce": "0",
+    "bodyHash": "0xe8bfd1958fdc2eabefb6da94c6205f8fd030d1bd216e9a45df564fa7a9e849a1",
+    "deadline": "1798611517",
+    "after": {
+      "ledger": 6396995,
+      "readAt": "2026-12-23T06:50:34.794Z",
+      "pool": {
+        "fee": "2000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9997900468"
+      },
+      "factory": {
+        "admin": "CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F",
+        "feeReceiver": "CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F",
+        "futureAdmin": null
+      }
+    },
+    "finishedAt": "2026-12-23T06:50:34.794Z"
+  },
+  {
+    "id": "ramp-a-1798009122374",
+    "action": "ramp-a",
+    "lane": "PARAMETER",
+    "description": "Ramp pool A to 1500 by 2026-12-25T06:58:42.000Z",
+    "veto": false,
+    "relayer": "CACB6HW4SYUD2TAYC4LWT4VEICTXWOWM2HRGJDWXXGVGJ44PSN3QYLAQ",
+    "broadcaster": "0x4Fb9d371E52aB8BcD04B02B867E3e010B72d8F67",
+    "startedAt": "2026-12-23T06:58:42.374Z",
+    "evm": {
+      "governor": "0xAE59F9cb33bC0d4ADb835FdBe742402423eB649e",
+      "proposalId": "20418759114763654783551658879055837136092781668777291510022913960294318251126",
+      "proposeTx": "0x9ceace0917a827deb9566946266e27b557c753379d9d83ba49b384bcf44a87a7",
+      "voteTx": "0x5540945b8831fcdf0c63f455e10fc1765ec942e231b4d9f05741423466fcc22e",
+      "executeTx": "0x03790314c780a72b41dbafa2514ad06338a466bd5b973caabef455ba4eb3e6dc",
+      "feePaidEth": "0.000082287020592232",
+      "block": 340175380,
+      "sentAt": "2026-12-23T07:01:24.000Z"
+    },
+    "lz": {
+      "guid": "0x8fdf538151b108778e852c7c84b47f74ae1567fdfc3a57495c226261a0937b81",
+      "status": "DELIVERED",
+      "dstTx": "52db79a28e19f18765d85aa117e2fe1dd10f4604fb633a1b368eba1d80e2798a",
+      "dstStatus": "SUCCEEDED"
+    },
+    "stellar": {
+      "queuedAt": "2026-12-23T07:01:53.000Z",
+      "queuedLedger": 6397131,
+      "status": "Executed",
+      "reason": 0,
+      "eta": "2026-12-23T07:06:53.000Z",
+      "executeTx": "5825ce5ed4fa3a8d0abbfb59486b502ffc2c16ec96d33e9f35fc9c81f3ffafbb",
+      "executeLedger": 6397194,
+      "doneAt": "2026-12-23T07:07:08.000Z"
+    },
+    "before": {
+      "ledger": 6397192,
+      "readAt": "2026-12-23T07:07:02.366Z",
+      "pool": {
+        "fee": "2000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9997900468"
+      },
+      "factory": {
+        "admin": "CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F",
+        "feeReceiver": "CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F",
+        "futureAdmin": null
+      }
+    },
+    "nonce": "0",
+    "bodyHash": "0xedbe8fd31dbe8ce8cc74733c0398ba48751645cd18714aa3b15e52d1dc2ebd8e",
+    "deadline": "1798095684",
+    "after": {
+      "ledger": 6397194,
+      "readAt": "2026-12-23T07:07:09.706Z",
+      "pool": {
+        "fee": "2000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100000",
+        "quote1000": "9997900468"
+      },
+      "factory": {
+        "admin": "CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F",
+        "feeReceiver": "CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F",
+        "futureAdmin": null
+      }
+    },
+    "finishedAt": "2026-12-23T07:07:09.706Z"
+  },
+  {
+    "id": "stop-ramp-1798009654843",
+    "action": "stop-ramp",
+    "lane": "EMERGENCY",
+    "description": "Stop the A ramp",
+    "veto": false,
+    "relayer": "CACB6HW4SYUD2TAYC4LWT4VEICTXWOWM2HRGJDWXXGVGJ44PSN3QYLAQ",
+    "broadcaster": "0x4Fb9d371E52aB8BcD04B02B867E3e010B72d8F67",
+    "startedAt": "2026-12-23T07:07:34.843Z",
+    "evm": {
+      "executeTx": "0x5d4155812864267feafdbd5a5fbb8bc3411faa299746c877e8c5da70612bf28f",
+      "feePaidEth": "0.000082282817283567",
+      "block": 340176788,
+      "sentAt": "2026-12-23T07:07:38.000Z"
+    },
+    "lz": {
+      "guid": "0xb1805532d8ccb071dc583a820f3846e4491d81fde9d7c5b82bda5d649d9efdbf",
+      "status": "DELIVERED",
+      "dstTx": "b92ed938b431d27c3a0dfe5630804ed14dd9c07aaea18d393d1964765dad1c0b",
+      "dstStatus": "SUCCEEDED"
+    },
+    "stellar": {
+      "queuedAt": "2026-12-23T07:08:03.000Z",
+      "queuedLedger": 6397205,
+      "status": "Executed",
+      "reason": 0,
+      "eta": "2026-12-23T07:08:03.000Z",
+      "executeTx": "ec03515853b8e3e6148b82a8a2f9db8115d837916033653c011d3884ff0b871e",
+      "executeLedger": 6397208,
+      "doneAt": "2026-12-23T07:08:18.000Z"
+    },
+    "before": {
+      "ledger": 6397206,
+      "readAt": "2026-12-23T07:08:11.837Z",
+      "pool": {
+        "fee": "2000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100017",
+        "quote1000": "9997900484"
+      },
+      "factory": {
+        "admin": "CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F",
+        "feeReceiver": "CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F",
+        "futureAdmin": null
+      }
+    },
+    "nonce": "0",
+    "bodyHash": "0x51af01d49300bc4b29d65afef2d2dc34a8f174a99291a36f74a1907abbe1cf1b",
+    "deadline": "1798096058",
+    "after": {
+      "ledger": 6397208,
+      "readAt": "2026-12-23T07:08:18.936Z",
+      "pool": {
+        "fee": "2000000",
+        "offpegFeeMultiplier": "200000000000",
+        "aPrecise": "100020",
+        "quote1000": "9997900487"
+      },
+      "factory": {
+        "admin": "CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F",
+        "feeReceiver": "CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F",
+        "futureAdmin": null
+      }
+    },
+    "finishedAt": "2026-12-23T07:08:18.936Z"
+  }
+]

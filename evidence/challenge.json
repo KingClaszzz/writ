@@ -1,0 +1,173 @@
+{
+  "ranAt": "2026-12-23T09:14:40.993Z",
+  "stellarLedger": 6398723,
+  "attacker": "GBGGCTZHS3MO6PYJCMSOCBJUPOC2ABELUAKUB6UMDARI2X4NI6F5FHAH",
+  "evmFrom": "0x406357347617FA94Aaff1204727A3644FeCbA801",
+  "relayer": "CACB6HW4SYUD2TAYC4LWT4VEICTXWOWM2HRGJDWXXGVGJ44PSN3QYLAQ",
+  "agent": "CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F",
+  "broadcaster": "0x4Fb9d371E52aB8BcD04B02B867E3e010B72d8F67",
+  "results": [
+    {
+      "attack": "Take the Curve factory",
+      "call": "factory.commit_transfer_ownership(attacker)",
+      "refused": true,
+      "error": "missing authorization (Error(Auth, InvalidAction))"
+    },
+    {
+      "attack": "Change the pool fee directly",
+      "call": "pool.set_new_fee(1, 1e10)",
+      "refused": true,
+      "error": "missing authorization (Error(Auth, InvalidAction))"
+    },
+    {
+      "attack": "Order the Agent directly",
+      "call": "agent.execute([pool.set_new_fee])",
+      "refused": true,
+      "error": "missing authorization (Error(Auth, InvalidAction))"
+    },
+    {
+      "attack": "Deliver a message LayerZero never verified",
+      "call": "relayer.lz_receive(forged fee change)",
+      "refused": true,
+      "error": "LayerZero endpoint InvalidNonce (#11)"
+    },
+    {
+      "attack": "Send as a different source contract",
+      "call": "relayer.lz_receive(sender = attacker)",
+      "refused": true,
+      "error": "LayerZero OApp OnlyPeer (#2002)"
+    },
+    {
+      "attack": "Cancel a decision without the guardian key",
+      "call": "relayer.cancel(OWNERSHIP, 0)",
+      "refused": true,
+      "error": "missing authorization (Error(Auth, InvalidAction))"
+    },
+    {
+      "attack": "Run an executed decision again",
+      "call": "relayer.execute(0, 0)",
+      "refused": true,
+      "error": "Writ NotQueued (#104)"
+    },
+    {
+      "attack": "Point the Relayer at another sender",
+      "call": "relayer.set_peer(40231, attacker)",
+      "refused": true,
+      "error": "LayerZero access Unauthorized (#1086)"
+    },
+    {
+      "attack": "Change the Relayer's LayerZero config",
+      "call": "endpoint.set_config(relayer, ULN302, [])",
+      "refused": true,
+      "error": "LayerZero endpoint Unauthorized (#22)"
+    },
+    {
+      "attack": "Skip a LayerZero message",
+      "call": "endpoint.skip(relayer, next nonce)",
+      "refused": true,
+      "error": "LayerZero endpoint Unauthorized (#22)"
+    },
+    {
+      "attack": "Erase a LayerZero message before delivery",
+      "call": "endpoint.nilify(relayer, next nonce)",
+      "refused": true,
+      "error": "LayerZero endpoint Unauthorized (#22)"
+    },
+    {
+      "attack": "Swap the Relayer's receive library",
+      "call": "endpoint.set_receive_library(relayer, 40231, attacker)",
+      "refused": true,
+      "error": "LayerZero endpoint Unauthorized (#22)"
+    },
+    {
+      "attack": "Become the Relayer's LayerZero delegate",
+      "call": "relayer.set_delegate(attacker)",
+      "refused": true,
+      "error": "LayerZero access Unauthorized (#1086)"
+    },
+    {
+      "attack": "Claim ownership of the Relayer",
+      "call": "relayer.accept_ownership()",
+      "refused": true,
+      "error": "Ownable NoPendingTransfer (#1033)"
+    },
+    {
+      "attack": "Grant yourself a role on the Relayer",
+      "call": "relayer.grant_role(attacker, ADMIN)",
+      "refused": true,
+      "error": "LayerZero access Unauthorized (#1086)"
+    },
+    {
+      "attack": "Shorten the Relayer's storage lifetime",
+      "call": "relayer.set_ttl_configs(none, none)",
+      "refused": true,
+      "error": "no owner left to authorize (AuthorizerNotFound #1070)"
+    },
+    {
+      "attack": "Upgrade the Relayer's code",
+      "call": "relayer.upgrade(other wasm)",
+      "refused": true,
+      "error": "no such function (Error(WasmVm, MissingValue))"
+    },
+    {
+      "attack": "Send a decision without a vote (Arbitrum Sepolia)",
+      "call": "broadcaster.broadcast(fee change)",
+      "refused": true,
+      "error": "revert NotAdmin()"
+    },
+    {
+      "attack": "Resend a decision with a different body",
+      "call": "broadcaster.resend(PARAMETER, 0, fee change)",
+      "refused": true,
+      "error": "revert NotSent()"
+    },
+    {
+      "attack": "Re-point the Broadcaster (Arbitrum Sepolia)",
+      "call": "broadcaster.setPeer(40600, attacker)",
+      "refused": true,
+      "error": "revert OwnableUnauthorizedAccount()"
+    },
+    {
+      "attack": "Execute a proposal that was never made",
+      "call": "parameterGovernor.execute(...)",
+      "refused": true,
+      "error": "revert GovernorNonexistentProposal()"
+    },
+    {
+      "attack": "Call through the Governor without a vote",
+      "call": "parameterGovernor.relay(broadcaster, broadcast)",
+      "refused": true,
+      "error": "revert GovernorOnlyExecutor()"
+    },
+    {
+      "attack": "Lower the Governor's quorum",
+      "call": "parameterGovernor.updateQuorumNumerator(1)",
+      "refused": true,
+      "error": "revert GovernorOnlyExecutor()"
+    },
+    {
+      "attack": "Take ownership of the Broadcaster",
+      "call": "broadcaster.transferOwnership(attacker)",
+      "refused": true,
+      "error": "revert OwnableUnauthorizedAccount()"
+    },
+    {
+      "attack": "Become the Broadcaster's LayerZero delegate",
+      "call": "broadcaster.setDelegate(attacker)",
+      "refused": true,
+      "error": "revert OwnableUnauthorizedAccount()"
+    },
+    {
+      "attack": "Change the Broadcaster's send library",
+      "call": "endpoint.setSendLibrary(broadcaster, 40600, lib)",
+      "refused": true,
+      "error": "revert LZ_Unauthorized()"
+    },
+    {
+      "attack": "Change the Broadcaster's DVN config",
+      "call": "endpoint.setConfig(broadcaster, lib, [])",
+      "refused": true,
+      "error": "revert LZ_Unauthorized()"
+    }
+  ]
+}

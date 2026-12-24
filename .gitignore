@@ -1,0 +1,15 @@
+node_modules/
+target/
+.env
+.env.*
+!.env.example
+notes/
+.vercel/
+dist/
+*.log
+.stellar/
+artifacts/
+cache/
+contracts/dependencies/
+typechain-types/
+evidence/pending.json

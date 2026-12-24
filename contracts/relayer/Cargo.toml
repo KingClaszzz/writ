@@ -1,0 +1,22 @@
+[package]
+name = "writ-relayer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+soroban-sdk-macros = { workspace = true }
+endpoint-v2 = { path = "../dependencies/protocol-stellar-v2/endpoint-v2", default-features = false, features = ["library"] }
+utils = { path = "../dependencies/common-utils-stellar-contracts" }
+common-macros = { path = "../dependencies/common-utils-macros-stellar-contracts" }
+oapp = { path = "../dependencies/oapp-stellar-contracts" }
+oapp-macros = { path = "../dependencies/oapp-macros-stellar-contracts" }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+writ-agent = { path = "../agent" }

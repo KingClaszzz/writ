@@ -1,0 +1,33 @@
+{
+  "name": "writ",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "keys": "tsx scripts/keys.ts",
+    "curve": "tsx scripts/curve-testnet.ts",
+    "deploy:stellar": "tsx scripts/writ-stellar.ts",
+    "deploy:evm": "tsx scripts/writ-evm.ts",
+    "handover": "tsx scripts/handover.ts",
+    "vote": "tsx scripts/vote.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "deliver": "tsx scripts/deliver.ts",
+    "status": "tsx scripts/status.ts",
+    "keepalive": "tsx scripts/keepalive.ts",
+    "test": "npm --prefix evm test && cargo test --manifest-path contracts/Cargo.toml",
+    "web": "npm --prefix web install --no-audit --no-fund && npm --prefix web run dev",
+    "retire": "tsx scripts/retire.ts",
+    "challenge": "tsx scripts/challenge.ts",
+    "fees": "tsx scripts/fees.ts",
+    "open": "tsx scripts/open.ts"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0",
+    "ethers": "6.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "dotenv": "^18",
+    "tsx": "^4",
+    "typescript": "^5.9.3"
+  }
+}

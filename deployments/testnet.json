@@ -1,0 +1,496 @@
+{
+  "curve": {
+    "admin": "GBHAXOG63GR75ZSFP3PV3ZBCR7LSZYWL7JEAJ5LAED7KUEMZZMVUVNLA",
+    "signers": [
+      "GAOIVUVESVQCOQR55VFABTVYK4XUZFZKMNVWDJ3KZLDA3EXJKMU5T5ZZ",
+      "GAI72B7EJPZZUAHEVWE4G5VVZNAKNNHABSPL732KBWWQWCVFQJ4RG3KF",
+      "GC6OITRUUVVDC7FKYBBM3IOK7VS6TUGFPNMWPGT7KJB4QCF6UWVZZZ2Q",
+      "GBQ4DP2RLAIC34WN223BXM6EQIS2NR6UPU7APXADFNUULVE67LMV2XE3",
+      "GAH33NFSWOQM2MESNVDZYIX4JDX3BAWRXB4FIIUHUPFWIFCUNVJDXL4K"
+    ],
+    "multisigTx": "e67a0bad6d2b0d97fd5f83bdde7fd51809de35e344ec07407605fc008722cfa0",
+    "tokens": [
+      {
+        "code": "TUSDA",
+        "issuer": "GDTWAX7BRIEYQSYUHUFRA6Y2PXPAJLR3DUQ7SNADLM5DYCFWN7BHFKXA",
+        "contract": "CDJXJJSS6INJRN7BEGE7JOY5PHRF2KDFWY2R6SG4XFVBACNXE2XXOOZF"
+      },
+      {
+        "code": "TUSDB",
+        "issuer": "GDTWAX7BRIEYQSYUHUFRA6Y2PXPAJLR3DUQ7SNADLM5DYCFWN7BHFKXA",
+        "contract": "CCGGOLJCL4UITVJHJCEVYE2CBEA536PVRZPMVVBDLQHAEOS6FHDDP7KE"
+      }
+    ],
+    "factory": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+    "factoryTx": "93a23f21964abc599ebf1fafc97a00600ae096f300896df37275d147c9a82ff4",
+    "registerTx": "8f2357dce9eb93f1406a3a1d8b2304b731305b8a227852a7acd449693eff5ec4",
+    "deployableTx": "90246298ac3256cc7bc01828b2f76e865edead4d5f86fdbffd5d7741f0a05bef",
+    "pool": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+    "poolTx": "c190151f7aba6debc6190d7f71aad1eee996aecf2473ab71047f1d2c335e8c62",
+    "liquidityTx": "ec89c0f1b94c997fc99363ce1e4b46e8659a04a217e6cd0a16b221b3f3a3f0a6",
+    "commitTx": "e6c3b768da4e98aa9db108e4688aa6912c54d66117fe3468ff6f84e916e937ef",
+    "commitDeadline": 1798187701
+  },
+  "writ": {
+    "endpoint": "CALTBA5S6GRJEHAXFP45LGGLKWWAF7HTZCPNUBUJF2HWWRRLQNV35AIV",
+    "agent": "CDYJPV4KF3MA5DDVDTS4EJMFLSMSVB4CVJ4E3ITMD5LGDNDSDTOCZ52F",
+    "agentTx": "781e0f192e34526f4cab2ff98660cd69e438b1c52b44a34623b7c0fbd73fb042",
+    "agentWasm": "c5b1fe247527f6c34c8d575e7c118aaa84439e07d02a3ba6fd5efbfa3bbeb081",
+    "relayer": "CACB6HW4SYUD2TAYC4LWT4VEICTXWOWM2HRGJDWXXGVGJ44PSN3QYLAQ",
+    "relayerTx": "77d33b209abfc06cd239d10288fe9106b698ad1c1e0d0a7f491db699cf944ad3",
+    "relayerWasm": "3f348c36b81f6b2a7b622417c433bd0fb39963a7f610308c4a20e0e195edec72",
+    "guardian": "GDWBILX5IEBRICO6DKWHACF2ZYPNMDUJ2PZIHU4TO4IL5HZXZMZPXICK",
+    "delays": {
+      "OWNERSHIP": 900,
+      "PARAMETER": 300,
+      "EMERGENCY": 0
+    },
+    "scopes": [
+      {
+        "lane": 1,
+        "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+        "func": "set_new_fee"
+      },
+      {
+        "lane": 1,
+        "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+        "func": "ramp_a"
+      },
+      {
+        "lane": 1,
+        "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+        "func": "stop_ramp_a"
+      },
+      {
+        "lane": 2,
+        "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+        "func": "stop_ramp_a"
+      },
+      {
+        "lane": 0,
+        "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+        "func": "set_new_fee"
+      },
+      {
+        "lane": 0,
+        "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+        "func": "ramp_a"
+      },
+      {
+        "lane": 0,
+        "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+        "func": "stop_ramp_a"
+      },
+      {
+        "lane": 0,
+        "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+        "func": "accept_transfer_ownership"
+      },
+      {
+        "lane": 0,
+        "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+        "func": "commit_transfer_ownership"
+      },
+      {
+        "lane": 0,
+        "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+        "func": "revert_transfer_ownership"
+      },
+      {
+        "lane": 0,
+        "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+        "func": "set_fee_receiver"
+      },
+      {
+        "lane": 0,
+        "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+        "func": "register_implementation"
+      },
+      {
+        "lane": 0,
+        "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+        "func": "set_implementation_deployable"
+      }
+    ],
+    "peer": "0x0000000000000000000000004fb9d371e52ab8bcd04b02b867e3e010b72d8f67",
+    "peerTx": "1923b8655e548785e9f88d1cdac16a6fdc5752c94ab1ebf53821c0feae272607",
+    "delegateTx": "8a9f611ab92bdbe840abde4ba08bd0794952031d85a72cff2478743a0aaca4b9",
+    "renounceTx": "bd4e5ccfbb550374b7e31c59307b7eeeca81e4fe326237fc9e976e3d484a455a"
+  },
+  "evm": {
+    "chain": "arbitrum-sepolia",
+    "eid": 40231,
+    "token": "0xBFCBa60eFa778F37beFC65b75B20f302A6fbb1F5",
+    "tokenTx": "0x746c05b5e7bf958372b63b13cf0cb3c00f0d67b78d255334c95ac4da291a40d3",
+    "delegateVotesTx": "0x3c6e9b8faec72f536e031a9f7129626e76aaa544626fffb2ad7e4bb350dcee60",
+    "emergencyAdmin": "0xb5D8fc3356c15f58d39335Ebdb7F9EeCDe73DD0E",
+    "endpoint": "0x6edce65403992e310a62460808c4b910d972f10f",
+    "ownershipGovernor": "0xcA159A3D9e5fD2056032b47ea9e3B0423af19149",
+    "ownershipGovernorTx": "0x6db9dafbc8d4fd3df2e89acfa5e47a38ad3d42e74d7e3ba81ab801200eb39381",
+    "parameterGovernor": "0xAE59F9cb33bC0d4ADb835FdBe742402423eB649e",
+    "parameterGovernorTx": "0xf8d1fbe42c10238a36fe56a2a94ae583ada2e97135b6f9ebabf8f0a5642b4dea",
+    "broadcaster": "0x4Fb9d371E52aB8BcD04B02B867E3e010B72d8F67",
+    "broadcasterTx": "0x242d85160e412b69754fc1a179896eec4a9c6d7e00148409c4ea4ecf32f40d8d",
+    "peer": "0x041f1edc96283d4c18171769f2a440a77b3accd1e2648ed7b9aa64f38f93770c",
+    "peerTx": "0x5031b03b03f41e665455fc4f744842942202a70214596052ca477b4fa5a9603e",
+    "handoverDelegateTx": "0x5a565b38db8cf5104ac0c5a1fe09311d2d195ea00f352c002644eaab2497ca9f",
+    "handoverOwnerTx": "0x5b5bf5e5bfc73c14726a5d4d947472cacc225d496a77e49c9376ed3267e51503"
+  },
+  "previous": {
+    "endpoint": "CALTBA5S6GRJEHAXFP45LGGLKWWAF7HTZCPNUBUJF2HWWRRLQNV35AIV",
+    "agent": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+    "agentTx": "ec138186c04686249519179533131ec0ee83fe9e00acd83f5fb6b69981381c80",
+    "agentWasm": "c3ef6f652b230bda57e3b4b7e7d6c597144e98520e7b284b65a6aeb130b0c157",
+    "relayer": "CBXTO6EDTB734X6KBJVWQGKWMOHEMO3ZRVJRK2IJDKSP7EDTEFNANRG6",
+    "relayerTx": "da0c9734dd7d0cdaab11c88fe0ce73859ed6530637c062db4ff94a717bc3e58e",
+    "relayerWasm": "edc4238aa102b2944d8ab5bda54e88274d611aad2f55c0e8989243dd774ccbe6",
+    "guardian": "GDWBILX5IEBRICO6DKWHACF2ZYPNMDUJ2PZIHU4TO4IL5HZXZMZPXICK",
+    "delays": {
+      "OWNERSHIP": 900,
+      "PARAMETER": 300,
+      "EMERGENCY": 0
+    },
+    "scopes": [
+      {
+        "lane": 1,
+        "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+        "func": "set_new_fee"
+      },
+      {
+        "lane": 1,
+        "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+        "func": "ramp_a"
+      },
+      {
+        "lane": 1,
+        "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+        "func": "stop_ramp_a"
+      },
+      {
+        "lane": 2,
+        "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+        "func": "stop_ramp_a"
+      },
+      {
+        "lane": 0,
+        "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+        "func": "set_new_fee"
+      },
+      {
+        "lane": 0,
+        "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+        "func": "ramp_a"
+      },
+      {
+        "lane": 0,
+        "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+        "func": "stop_ramp_a"
+      },
+      {
+        "lane": 0,
+        "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+        "func": "accept_transfer_ownership"
+      },
+      {
+        "lane": 0,
+        "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+        "func": "commit_transfer_ownership"
+      },
+      {
+        "lane": 0,
+        "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+        "func": "revert_transfer_ownership"
+      },
+      {
+        "lane": 0,
+        "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+        "func": "set_fee_receiver"
+      },
+      {
+        "lane": 0,
+        "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+        "func": "register_implementation"
+      },
+      {
+        "lane": 0,
+        "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+        "func": "set_implementation_deployable"
+      }
+    ],
+    "peer": "0x00000000000000000000000013a7fc982f215042b0df6ce01f729cc6fc4ab20e",
+    "peerTx": "ed36c63f54aab37809dbc1f04efc4a8419063483aad0881ba3669606c097745f",
+    "delegateTx": "8a4a1b67c2130d522b80ad4bdc7ddfa4abc68452bab594cb83880273fa1248df",
+    "renounceTx": "f856164238e70245f52891a6329689471d0c878f63cbeb67e09a46d07834969d",
+    "chain": "arbitrum-sepolia",
+    "ownershipGovernor": "0xa2A35416a1BF1d91905Df739ec4d811A72811Fe4",
+    "ownershipGovernorTx": "0x5812858cee08fed261e086fec9cfeee1d97cce8ff974ab1dd23c7af35e2d2d52",
+    "parameterGovernor": "0x0853C3467A7EDDbA382e7FD82767f64476E216Fc",
+    "parameterGovernorTx": "0x884c3bc7a43173a77109dbccd7ac51ad36769b5f720fb34294abf6b3d30e68db",
+    "broadcaster": "0x13A7fC982F215042b0dF6cE01F729CC6fC4ab20E",
+    "broadcasterTx": "0xd9fbcb3d491e3971175c3d6323daeabe5feaf01fb137ca16035e55fb2b1ff192",
+    "handoverDelegateTx": "0x75c953ba6ea27a2eed4a4b6a182d844b994b71247751fb9afedc49e6c60ccc20",
+    "handoverOwnerTx": "0x22c39a13090243e219f52a0ea981f821aa11493ea4af344b2010acfaab5777fa",
+    "broadcasterPeer": "0x6f377883987fbe5fca0a6b681956638e463b798d531569091aa4ff9073215a06",
+    "broadcasterPeerTx": "0x8b5df119deac461436909d9c16bfd327bdf7402cd3cc356eac044ac033c346fc"
+  },
+  "sepolia": {
+    "eid": 40161,
+    "token": "0xBFCBa60eFa778F37beFC65b75B20f302A6fbb1F5",
+    "tokenTx": "0x032e54c2761339f297acb6bb79871b4d5beb3509b69ef19b7dcefe321637257b",
+    "delegateVotesTx": "0x3e3821d37e29e9994022074f794ee26a23f59a009c1768858c91b426c2e759f9",
+    "ownershipGovernor": "0x5Db0aF3c9175D4599788F013939D92453B9F9873",
+    "ownershipGovernorTx": "0xce5e60788598555c7d1fa245b4df90679134fca58128421f2f67ee1ea4988636",
+    "parameterGovernor": "0x3A5b7471D366aae9d88616E6bf84a958000014c8",
+    "parameterGovernorTx": "0xa7117860e6502eeddcdc2c415bc88cd64bcc616e9d41196e009de2daa876d8a1",
+    "emergencyAdmin": "0xb5D8fc3356c15f58d39335Ebdb7F9EeCDe73DD0E",
+    "endpoint": "0x6edce65403992e310a62460808c4b910d972f10f",
+    "broadcaster": "0x33181a5C321DD867bd70D0B4775316Cdb1cA8Ec9",
+    "broadcasterTx": "0x6d4502c6acc4f53b969fcce994f71ab85cf45fcd0c3060a81138c041a7f420c4",
+    "peer": "0x3194dc3d35a409786c90615478208838df694393c41b5e75c5c7dcf94a0261ad",
+    "peerTx": "0x997efbc8d2d0b8f37d58e5f322aad44213fafc3390023511ec644503401a056c",
+    "note": "First EVM side, on Ethereum Sepolia. LayerZero testnet did not pick up any Sepolia to Stellar message sent on 22 Dec 2026 (not indexed by LayerZero Scan, not verified on Stellar), so the vote moved to Arbitrum Sepolia.",
+    "undelivered": {
+      "v1AcceptOwnership": "0xa2e930d77b9f1e439367d08d28b7f6d209e940b6c4e40d8af8eacbff2fbbfaba",
+      "v1Probe200kGas": "0xc626837ab5e35a04e8389d3562d1053fa76218c56c137bd745b9065543dd944a",
+      "v2AcceptOwnership": "0x02f9931a5959c402fc92b92edb765decaca5233780530b9c8c1e2195fa31c2d4"
+    },
+    "relayerPeerRemovedTx": "730f525cf4b3277501807661e142a6063e5599d151a7b3905f5b7e208cba8d30"
+  },
+  "history": [
+    {
+      "endpoint": "CALTBA5S6GRJEHAXFP45LGGLKWWAF7HTZCPNUBUJF2HWWRRLQNV35AIV",
+      "agent": "CBD277G3UJDLOBSANUXCQYFCC42MQHPH3NDJ6OX2GD7H242WAOJRXONX",
+      "agentTx": "c820077388c1c14f549c330102d62ca5dc1f9230fa06529608fd8d7a6ac93679",
+      "agentWasm": "25e035a1e8aa950e26ca7eecdf5722cb2f4bc8b28e6c7bda15afc09894f2f4a6",
+      "relayer": "CDAGTGGQZWZ7P6V3KUDHMSMNJNKESF2BYPNYUKH4MAWZT3VCY74VUN6R",
+      "relayerTx": "70e33ec929a023dc9d3ee115379950471fe40ff40d9ebf35f66461790211b5d9",
+      "relayerWasm": "07c8744dc60abb34a8fd1a06bf4dcf55d4d6c3d06299dc64c30250e42fd38967",
+      "guardian": "GDWBILX5IEBRICO6DKWHACF2ZYPNMDUJ2PZIHU4TO4IL5HZXZMZPXICK",
+      "delays": {
+        "OWNERSHIP": 900,
+        "PARAMETER": 300,
+        "EMERGENCY": 0
+      },
+      "scopes": [
+        {
+          "lane": 1,
+          "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+          "func": "set_new_fee"
+        },
+        {
+          "lane": 1,
+          "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+          "func": "ramp_a"
+        },
+        {
+          "lane": 1,
+          "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+          "func": "stop_ramp_a"
+        },
+        {
+          "lane": 2,
+          "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+          "func": "stop_ramp_a"
+        },
+        {
+          "lane": 0,
+          "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+          "func": "set_new_fee"
+        },
+        {
+          "lane": 0,
+          "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+          "func": "ramp_a"
+        },
+        {
+          "lane": 0,
+          "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+          "func": "stop_ramp_a"
+        },
+        {
+          "lane": 0,
+          "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+          "func": "accept_transfer_ownership"
+        },
+        {
+          "lane": 0,
+          "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+          "func": "commit_transfer_ownership"
+        },
+        {
+          "lane": 0,
+          "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+          "func": "revert_transfer_ownership"
+        },
+        {
+          "lane": 0,
+          "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+          "func": "set_fee_receiver"
+        },
+        {
+          "lane": 0,
+          "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+          "func": "register_implementation"
+        },
+        {
+          "lane": 0,
+          "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+          "func": "set_implementation_deployable"
+        }
+      ],
+      "peer": "0x000000000000000000000000c0abab083e195a790fcb5d74b15c0ad5dc148924",
+      "peerTx": "334bff8536a99f6bebb6495727aad029d09697da5456c72059c840726820fa76",
+      "broadcaster": "0xc0aBaB083E195A790fcB5D74b15C0ad5DC148924",
+      "broadcasterTx": "0x65f1bd20b4f608352bfa83be0f99e01bd520ef9fda04c8d1937c832b839d7834",
+      "broadcasterPeer": "0xc06998d0cdb3f7fabb550676498d4b54491741c3db8a28fc602d99eea2c7f95a",
+      "broadcasterPeerTx": "0x4bcdc5ba8fd2df27d851b20e75f1f5cb64d94cace9a92edbac61090f05830bf8",
+      "curveCommitTx": "5eeafbe2807de3a05fd7dd6091dc28118ee7bac4c6ab9ede6b65f194cdca70bc",
+      "curveCommitDeadline": 1798185785
+    },
+    {
+      "endpoint": "CALTBA5S6GRJEHAXFP45LGGLKWWAF7HTZCPNUBUJF2HWWRRLQNV35AIV",
+      "agent": "CABR2L5JCLGGF77JA7JEDH2ADU535Q36F6ZQA67PUKM5YRGFRNSBMXGP",
+      "agentTx": "c538f5a08375aceae0487598cee4bae4336f33669719b88fdc80abe51ad97321",
+      "agentWasm": "c3ef6f652b230bda57e3b4b7e7d6c597144e98520e7b284b65a6aeb130b0c157",
+      "relayer": "CAYZJXB5GWSAS6DMSBQVI6BARA4N62KDSPCBWXTVYXD5Z6KKAJQ22AC5",
+      "relayerTx": "3c321a3f9a5b58211b9a45e11343bc5e3eda435acef6b2eaa70f9a970115cfe5",
+      "relayerWasm": "0eb45e0ca30dfab85ca9485d564d5d602458ac7af676682f7ec52ed6cd6de931",
+      "guardian": "GDWBILX5IEBRICO6DKWHACF2ZYPNMDUJ2PZIHU4TO4IL5HZXZMZPXICK",
+      "delays": {
+        "OWNERSHIP": 900,
+        "PARAMETER": 300,
+        "EMERGENCY": 0
+      },
+      "scopes": [
+        {
+          "lane": 1,
+          "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+          "func": "set_new_fee"
+        },
+        {
+          "lane": 1,
+          "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+          "func": "ramp_a"
+        },
+        {
+          "lane": 1,
+          "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+          "func": "stop_ramp_a"
+        },
+        {
+          "lane": 2,
+          "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+          "func": "stop_ramp_a"
+        },
+        {
+          "lane": 0,
+          "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+          "func": "set_new_fee"
+        },
+        {
+          "lane": 0,
+          "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+          "func": "ramp_a"
+        },
+        {
+          "lane": 0,
+          "target": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+          "func": "stop_ramp_a"
+        },
+        {
+          "lane": 0,
+          "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+          "func": "accept_transfer_ownership"
+        },
+        {
+          "lane": 0,
+          "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+          "func": "commit_transfer_ownership"
+        },
+        {
+          "lane": 0,
+          "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+          "func": "revert_transfer_ownership"
+        },
+        {
+          "lane": 0,
+          "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+          "func": "set_fee_receiver"
+        },
+        {
+          "lane": 0,
+          "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+          "func": "register_implementation"
+        },
+        {
+          "lane": 0,
+          "target": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+          "func": "set_implementation_deployable"
+        }
+      ],
+      "peer": "0x000000000000000000000000c0abab083e195a790fcb5d74b15c0ad5dc148924",
+      "peerTx": "3ed353df4ad2c27d45e338a8f13a6a84a4242a50305572bf7075c472aae873c9",
+      "delegateTx": "1303c66186b4f50b236426a4a5b22cab2af4a8016ebb3d0cd6cd3b9d4e303673",
+      "renounceTx": "23643e7c015ea4030063d97fa5f1c00b63f25cb10b79c4a8d7dff03fe9eaa6c2",
+      "chain": "arbitrum-sepolia",
+      "ownershipGovernor": "0x5Db0aF3c9175D4599788F013939D92453B9F9873",
+      "ownershipGovernorTx": "0x2465dd4f8f89371a323033ddcf1b9668f3d7f3b8e2847716d3eaa2f932503384",
+      "parameterGovernor": "0x3A5b7471D366aae9d88616E6bf84a958000014c8",
+      "parameterGovernorTx": "0x4d6d45caa0cf5d358def71b31b5726aad2f63ca4d2e33d1ae706c0e79a4ceb19",
+      "broadcaster": "0xc0aBaB083E195A790fcB5D74b15C0ad5DC148924",
+      "broadcasterTx": "0x66325dc9454d9604b3d1f718dbf82ab1da8b2e1de15fbb13703f48b85897a592",
+      "handoverDelegateTx": "0xe3a620aae13b50ff6329b029942c643d3919a9b432fdd9b0f9d67a6d48d19c66",
+      "handoverOwnerTx": "0x685b3a962ced10407eb58e6844a9e6ed603624b432f00c0670304a72c64c0b74",
+      "broadcasterPeer": "0x3194dc3d35a409786c90615478208838df694393c41b5e75c5c7dcf94a0261ad",
+      "broadcasterPeerTx": "0x074e920627ef8b6449364081892c105850f7f73362d4e3aca1844e3c3fce886c"
+    }
+  ],
+  "open": {
+    "factory": "CC3T7QRUQMG4LOK4ZCOEUMCCVGXA7DXQH4BRH7TZGFPESVLUVQAWSKTE",
+    "factoryTx": "83c1b85b1f4114cc9149dcfe7fc11cb940a7064a5ab3ce9a89687cfe7099ccf2",
+    "pool": "CDBJNOAKJKORLIL3Q6ZT6U3JETL4AXGMZ2ZRVNZQWK5G2EL2PJMJDPQF",
+    "poolTx": "be9580a79a7f4c9cae41470e794bf87c066effa7963b726490be837cbe019c3b",
+    "liquidityTx": "ea19a72ae7226554bdfdf88a270b06468db4b1c9d70ede4f61be8c6f778b6fe1",
+    "endpoint": "CALTBA5S6GRJEHAXFP45LGGLKWWAF7HTZCPNUBUJF2HWWRRLQNV35AIV",
+    "agent": "CAX6GRYXFLQXNYICD3SPNG5L5B5KVYN7V6XDUTXSEZE7SFZYUGWBRWF5",
+    "agentTx": "037142597286c30c719f8caacd2ec12c27d07b75d56716f62cc44d77e7c5e54f",
+    "agentWasm": "c5b1fe247527f6c34c8d575e7c118aaa84439e07d02a3ba6fd5efbfa3bbeb081",
+    "relayer": "CALWOEUAVICMKTBL3MM3YBX3VZLTZWQINGFADBAH6O25XPTO463EB7SL",
+    "relayerTx": "e54b952cf21426104410e16e30b47e7e74e72d74c45fe9b891318bb21e5bd732",
+    "relayerWasm": "3f348c36b81f6b2a7b622417c433bd0fb39963a7f610308c4a20e0e195edec72",
+    "guardian": "GDWBILX5IEBRICO6DKWHACF2ZYPNMDUJ2PZIHU4TO4IL5HZXZMZPXICK",
+    "delays": [
+      60,
+      60,
+      0
+    ],
+    "scopes": [
+      {
+        "lane": 0,
+        "target": "CC3T7QRUQMG4LOK4ZCOEUMCCVGXA7DXQH4BRH7TZGFPESVLUVQAWSKTE",
+        "func": "accept_transfer_ownership"
+      },
+      {
+        "lane": 1,
+        "target": "CDBJNOAKJKORLIL3Q6ZT6U3JETL4AXGMZ2ZRVNZQWK5G2EL2PJMJDPQF",
+        "func": "set_new_fee"
+      }
+    ],
+    "broadcaster": "0xc957a6ecDb178E554b19470c3A69870DBD1aFa33",
+    "broadcasterTx": "0x69a26e093ec89b2b484d31738afa076c8207be8508da3654378699e9ae93272a",
+    "ballot": "0x74c181238dd984505880623a276503c86f66E095",
+    "ballotTx": "0xb80e6ce15d63692160c8c673ebe5964c67ed97fab1a1321820d0ac0d56576a27",
+    "ballotBlock": 340499617,
+    "fees": [
+      "1000000",
+      "4000000",
+      "10000000"
+    ],
+    "offpegFeeMultiplier": "200000000000",
+    "peersSet": true,
+    "commitTx": "c9deffcb890c5958d007bcbf68f3fe9b8e74ad41804668764c2ad5dc44e507a8",
+    "acceptSendTx": "0x7d841d1d1d4b26e983231c9295e81bd8ebdd41a11e001dc6cab2f89d32d41dc4",
+    "acceptTx": "1d4accf9ca0a9ade5a13c1c1762832c67d2744d19ae37e163aca3a1450f47a92",
+    "lockedAt": "2026-12-24T07:33:18.126Z"
+  }
+}

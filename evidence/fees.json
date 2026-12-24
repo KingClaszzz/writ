@@ -1,0 +1,27 @@
+{
+  "ranAt": "2026-12-23T04:36:14.250Z",
+  "staged": "swaps sent from our own deployer account",
+  "pool": "CA4PWYROWG4RQCBZIR45GROGMII6OYWUYJQOGTC4A7Z2LH4M2FVSLTLV",
+  "factory": "CBEVUWINNJZI4KAH52ILIIZEQWGCQR5XASDBK2KRYTJ5T66ZR24WO66J",
+  "receiver": "CAY73TY7NG2G3CU7TL65D4HQRP63GEXAPBBAM7I2VV6W7RO3ATKM74JE",
+  "swaps": [
+    "c7f6623963acb1ef3acc5f67460be12b26104903880b227c281845ea6c829072",
+    "0ce5817e34d68bebe4d032af94a29d28b6fcae37fd1a1a01e002e2df2289316e",
+    "8cf41ee44218ae2457318d6af08ec9463ebf552aa0a647c3fa78a7feebdf3dba",
+    "0081ad817500279e41e9e81cff720af2d87212f7e1cd8d54a5d63d1ef1651749"
+  ],
+  "adminBalances": [
+    "10024795",
+    "10022783"
+  ],
+  "withdrawnBy": "GDZJMPVIJX5CFV22BJZ77OYMOVO3Z42UF4UXQPIAWUVC6OUFJHZU6XYI",
+  "withdrawTx": "a545ad5d4181ecfa3ca11fc93ae4b19749fe82d2eb8a29f3a761a93463057309",
+  "receiverBefore": [
+    "0",
+    "0"
+  ],
+  "receiverAfter": [
+    "10024795",
+    "10022783"
+  ]
+}
