@@ -227,6 +227,8 @@ async function castVote(choice: number) {
   error = "";
   const m: Mine = { round: view!.round, choice, feeBefore: view!.fee };
   mine = m;
+  // Show this round from the click on, not the last one's finished steps, until the next read.
+  if (view!.shown !== m.round) view = { ...view!, shown: m.round, tally: [0, 0, 0], closed: null, item: null };
   paint();
   try {
     let v = await read();

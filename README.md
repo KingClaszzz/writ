@@ -1,48 +1,31 @@
 # Writ
 
-Writ makes a DAO vote on an EVM chain the admin key of a Soroban contract. A passed vote crosses to Stellar over LayerZero V2 and waits out a fixed delay, during which a guardian can veto it. Then it runs. A message can only make the calls its lane is allowed to make.
+Writ lets a DAO vote on an EVM chain act as the admin of a contract on Stellar.
 
-On Stellar testnet, Writ is the admin of a Curve StableSwap factory and pool, built from Curve's own mainnet wasm, and it receives that pool's admin fees. The votes happen on Arbitrum Sepolia.
+[Vote on the live page](https://writ-web.vercel.app) · [Dashboard](https://writ-web.vercel.app/#/app) · [Design](docs/DESIGN.md) · [Security review](docs/REVIEW.md) · [Every testnet run](docs/TESTNET.md)
 
-**You can vote yourself** at [writ-web.vercel.app](https://writ-web.vercel.app). The page has an open ballot on a second Curve pool. Pick a fee, and the pool on Stellar changes about two minutes later. You need no wallet and no funds ([how it works](#the-open-vote)).
+<p align="center"><img src="docs/img/vote.gif" width="520" alt="The vote card on the live page. A visitor picks 0.10%, the ballot is counted on Arbitrum Sepolia, the result arrives on Stellar, and the pool fee goes from 0.04% to 0.10%."></p>
+<p align="center"><sub>A real vote on testnet, cast by us. The waits are cut; the clock shows the time since the click.</sub></p>
 
-**Who it is for:** teams whose DAO already votes on an EVM chain and whose contracts on Stellar are still run by a multisig.
+**The problem.** Some DAOs vote on Ethereum or Arbitrum, but their votes stop there. On Stellar, a few people with keys decide instead. Curve is one example: on Stellar mainnet, any three of five keys can change the fee on every pool ([details](#why)).
 
-Writ runs on testnet only and is not affiliated with Curve.
+**What Writ does.** It carries a passed vote to Stellar over LayerZero, waits out a fixed delay, and then runs it as the contract's admin. A guardian can stop a vote during the delay but cannot start one. Each kind of vote can only call the functions on its own list.
 
-Two things that reached Stellar in 2026 meet here: LayerZero carries the vote, and Curve is the first contract it governs. Nothing in the contracts is specific to Curve ([use it for your own contract](#use-it-for-your-own-contract)).
+**Where it stands.** It runs on testnet only. There, Writ is the admin of a Curve pool factory and pool built from Curve's own mainnet code. Writ is not affiliated with Curve.
 
-We reviewed our own code three times, which is not an external audit. Each pass led to a new version, and each time Curve's admin moved to it by two votes. The third pass found a critical hole in v3's guardian `skip` that could have stopped every lane for good; v4 closes it. Every finding, its fix and its test are in [docs/REVIEW.md](docs/REVIEW.md).
+**Who it is for.** Teams whose DAO already votes on an EVM chain and whose contracts on Stellar are still run by a multisig. Nothing in the contracts is specific to Curve ([use it for your own contract](#use-it-for-your-own-contract)).
 
-## Where to check each judging question
+## How it works
 
-| Question | Where to look |
-|---|---|
-| **Working product:** does it build, run and do what this file says? | Cast a vote on [the live page](https://writ-web.vercel.app). Then `npm install`, `npm run status` and `npm run challenge`, with no keys |
-| **Innovation:** is it new for Stellar? | [Prior art](#prior-art): what exists on EVM, Solana and Stellar, and what Writ adds to each |
-| **Market fit:** who is it for? | [Why](#why): teams whose DAO governs their EVM contracts but whose Stellar admin is a multisig. No such team has asked for it yet |
-| **Code quality:** would another developer trust it? | [docs/REVIEW.md](docs/REVIEW.md) lists every bug we found in our own code. 21 Soroban tests, 18 EVM tests, and CI |
+![Diagram: a vote on Arbitrum Sepolia calls the Broadcaster, LayerZero carries the message to the Relayer on Stellar, and the Agent changes the Curve pool. The guardian can stop it and anyone can run it after the delay.](docs/img/how-it-works.png)
 
-[Limits](#limits) lists what is staged or unfinished.
+1. **Vote.** A proposal passes on an OpenZeppelin Governor on Arbitrum Sepolia.
+2. **Send.** The Governor calls the Broadcaster. The Broadcaster looks at who is calling to decide which lane the message gets: OWNERSHIP, PARAMETER or EMERGENCY.
+3. **Check and wait.** On Stellar, the Relayer checks that the message came from its one Broadcaster, that it is the next in order, and that every call in it is on that lane's list. Then it holds the message for the lane's delay.
+4. **Run.** After the delay, anyone can run it. The Agent makes the call. It is the contract's admin, and it only listens to the Relayer.
+5. **Change.** The Curve pool or factory accepts the call, because its admin made it.
 
-## Why
-
-Curve's pool factory on Stellar mainnet (`CC2DWZ5RDSC5BZKEDQ5BABNUATX5EFJ4GCOENDXULEDVBHH2OKXFKYS5`) has one admin: `GAZAA5GXBEFPTKSEZJJASWVLB7NA4D2NZL2RYCZOLWE4VEOQGJOI52VQ`. It is a classic account with five signers and a threshold of three (read from Horizon, 23 Dec 2026). That account can:
-
-- change fees and amplification on every pool;
-- move the fee receiver, which is the account itself today;
-- register new pool code;
-- hand the factory to someone else.
-
-On 10 Dec 2026, three of those keys signed `set_new_fee` on a mainnet pool ([9855e0…cc0b](https://stellar.expert/explorer/public/tx/9855e03f5afd7914822f1dc327d178b769d9bb73b7a69f1bc3684a76bf3bcc0b)).
-
-On every EVM chain Curve runs on, the same powers belong to the Curve DAO. A vote on Ethereum is relayed to each chain by [curve-xgov](https://github.com/curvefi/curve-xgov). The DAO used that path to send Arbitrum and Base fees to its treasury: Ownership vote 1445, executed on 2 Jul 2026 ([vote](https://prices.curve.finance/v1/dao/proposals/details/ownership/1445), [forum thread](https://gov.curve.finance/t/redirect-arbitrum-and-base-l2-fees-to-the-curve-dao-treasury/11100)). Stellar has no such path, so a multisig holds the powers and the fees.
-
-Other teams that came from EVM run their Stellar admin from small key sets too. USDT0's OFT on Stellar mainnet (`CBOWOLFSDM5PZXNFIVDMP5NZ7U2GSIHED6H6R446QOHF266XINKUMMF6`) is owned by `CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6`, a LayerZero OneSig whose `threshold()` is 3 and whose `get_signers()` returns five EVM addresses (read 23 Dec 2026, ledger 66,141,696).
-
-SDF's [DeFi security standard](https://stellar.org/blog/ecosystem/stellar-defi-security-standards-and-best-practices) asks for "Timelocks on non-urgent privileged changes", "Clearly scoped emergency powers" and "Public documentation of every privileged role". Writ is built around those three points.
-
-Curve has not asked for Writ. The Curve DAO has no public thread about governing Stellar (forum search, 22 Dec 2026).
+The exact rules are under [What the contracts enforce](#what-the-contracts-enforce).
 
 ## How to run
 
@@ -91,6 +74,38 @@ cd contracts && npm install && npm run resolve && cargo test     # Soroban: Rela
 
 To run votes of your own, you need testnet keys (`npm run keys`) and Arbitrum Sepolia ETH. The setup steps are in [AGENTS.md](AGENTS.md).
 
+## Where to check each judging question
+
+| Question | Where to look |
+|---|---|
+| **Working product:** does it build, run and do what this file says? | Cast a vote on [the live page](https://writ-web.vercel.app). Then `npm install`, `npm run status` and `npm run challenge`, with no keys |
+| **Innovation:** is it new for Stellar? | [Prior art](#prior-art): what exists on EVM, Solana and Stellar, and what Writ adds to each |
+| **Market fit:** who is it for? | [Why](#why): teams whose DAO governs their EVM contracts but whose Stellar admin is a multisig. No such team has asked for it yet |
+| **Code quality:** would another developer trust it? | [docs/REVIEW.md](docs/REVIEW.md) lists every bug we found in our own code. 21 Soroban tests, 18 EVM tests, and CI |
+
+[Limits](#limits) lists what is staged or unfinished.
+
+We reviewed our own code three times, which is not an external audit. Each pass led to a new version, and each time Curve's admin moved to it by two votes. The third pass found a critical hole in v3's guardian `skip` that could have stopped every lane for good; v4 closes it. Every finding, its fix and its test are in [docs/REVIEW.md](docs/REVIEW.md).
+
+## Why
+
+Curve's pool factory on Stellar mainnet (`CC2DWZ5RDSC5BZKEDQ5BABNUATX5EFJ4GCOENDXULEDVBHH2OKXFKYS5`) has one admin: `GAZAA5GXBEFPTKSEZJJASWVLB7NA4D2NZL2RYCZOLWE4VEOQGJOI52VQ`. It is a classic account with five signers and a threshold of three (read from Horizon, 23 Dec 2026). That account can:
+
+- change fees and amplification on every pool;
+- move the fee receiver, which is the account itself today;
+- register new pool code;
+- hand the factory to someone else.
+
+On 10 Dec 2026, three of those keys signed `set_new_fee` on a mainnet pool ([9855e0…cc0b](https://stellar.expert/explorer/public/tx/9855e03f5afd7914822f1dc327d178b769d9bb73b7a69f1bc3684a76bf3bcc0b)).
+
+On every EVM chain Curve runs on, the same powers belong to the Curve DAO. A vote on Ethereum is relayed to each chain by [curve-xgov](https://github.com/curvefi/curve-xgov). The DAO used that path to send Arbitrum and Base fees to its treasury: Ownership vote 1445, executed on 2 Jul 2026 ([vote](https://prices.curve.finance/v1/dao/proposals/details/ownership/1445), [forum thread](https://gov.curve.finance/t/redirect-arbitrum-and-base-l2-fees-to-the-curve-dao-treasury/11100)). Stellar has no such path, so a multisig holds the powers and the fees.
+
+Other teams that came from EVM run their Stellar admin from small key sets too. USDT0's OFT on Stellar mainnet (`CBOWOLFSDM5PZXNFIVDMP5NZ7U2GSIHED6H6R446QOHF266XINKUMMF6`) is owned by `CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6`, a LayerZero OneSig whose `threshold()` is 3 and whose `get_signers()` returns five EVM addresses (read 23 Dec 2026, ledger 66,141,696).
+
+SDF's [DeFi security standard](https://stellar.org/blog/ecosystem/stellar-defi-security-standards-and-best-practices) asks for "Timelocks on non-urgent privileged changes", "Clearly scoped emergency powers" and "Public documentation of every privileged role". Writ is built around those three points.
+
+Curve has not asked for Writ. The Curve DAO has no public thread about governing Stellar (forum search, 22 Dec 2026).
+
 ## The open vote
 
 The votes in the next section were cast by our own key. The open vote is for everyone else. It is a second Writ on testnet, with the same Relayer and Agent wasm and the same Broadcaster code, and with its own Curve factory and pool. Its PARAMETER lane belongs to [`OpenBallot`](evm/contracts/OpenBallot.sol), where any address can sign one ballot per round.
@@ -101,7 +116,7 @@ The votes in the next section were cast by our own key. The open vote is for eve
 4. The Relayer checks the message and holds it for 60 seconds, the shortest delay it allows.
 5. Your tab runs it with a Stellar account that friendbot funded. If LayerZero's executor has not delivered after 90 seconds, the tab delivers it too.
 
-The first nine rounds were ours, to test it. From the close on Arbitrum Sepolia, they arrived on Stellar after 26 to 35 seconds and ran after 96 to 193 seconds (`evidence/open.json`). The two slowest are rounds whose voter's tab stopped early, round 2 on purpose and round 5 because of a bug in the page that is now fixed. In both cases the next voter's tab ran them.
+The first 13 rounds were ours, to test it. From the close on Arbitrum Sepolia, they arrived on Stellar after 22 to 35 seconds and ran after 92 to 193 seconds (`evidence/open.json`). The three slowest are rounds whose voter's tab stopped early: we closed it in rounds 2 and 11, and in round 5 a bug in the page stopped it, which is now fixed. Each time the next voter's tab ran them.
 
 Nobody can change how it works: the Relayer and the Broadcaster have no owner, the three calls on the ballot were fixed at deploy, and the Agent is the only admin of that factory. `npm run status` checks this. `npm run open -- rounds` reads every round from both chains into `evidence/open.json`, without keys.
 
@@ -111,78 +126,32 @@ A fresh copy has no relay key, so `npm run web` sends your signed ballot through
 
 ## What has run on testnet
 
-### Votes
+Thirteen messages have gone through the main deployment and its two earlier versions. These are the ones that show the most:
 
-Every row comes from `evidence/runs.json`, which `scripts/vote.ts` writes when a run settles. v2, v3 and v4 are three deployments of Writ; Curve's admin moved from v2 to v3 and then from v3 to v4 on 23 Dec (see below).
+| What was sent | What happened | On Stellar |
+|---|---|---|
+| Take over the Curve factory | The admin moved from a 3-of-5 multisig to Writ's Agent | [1cdcc2…238e](https://stellar.expert/explorer/testnet/tx/1cdcc22744082b6f0cc5c640532f58c4c60b0029d016f201fe204bd73932238e) |
+| Change the pool fee | 0.01% to 0.02%, 5 min 51 s after the vote's transaction, 5 minutes of it the delay | [fe0bbc…2e44](https://stellar.expert/explorer/testnet/tx/fe0bbca10025d893cff4debba538c1d7bff7c77fd8f6847c8f5e021af4352e44) |
+| A PARAMETER vote asking for a factory admin call | Refused on arrival, because that call is not on the lane's list | [4a984c…d948](https://stellar.expert/explorer/testnet/tx/4a984c0061beeb130e239dcfd3f30c80e2acc96bfe5e9a3e70845309f8e0d948) |
+| Set the fee to 0.4% | Cancelled by the guardian 5 seconds after it arrived | [ab85f1…4022](https://stellar.expert/explorer/testnet/tx/ab85f187ea144e41cc9d200bede4b901edab6f8cf2ff8f5378aa0bda0f934022) |
+| Stop a change to the pool's A parameter, from the emergency key | Ran 40 s after it was sent, with no delay | [ec0351…871e](https://stellar.expert/explorer/testnet/tx/ec03515853b8e3e6148b82a8a2f9db8115d837916033653c011d3884ff0b871e) |
+| Move the admin to a new Writ version, twice | Two votes each time, without the multisig | [fa947b…baf6](https://stellar.expert/explorer/testnet/tx/fa947b887d21d23a67cae019d490e5ab4ab65fc714da7359421a1ab50f2fbaf6), [dd5a70…69fd](https://stellar.expert/explorer/testnet/tx/dd5a700b0ef49be73b2acebde74427463ab7ea91204c215901268567424669fd) |
 
-| Run | Sent on Arbitrum Sepolia | Arrived on Stellar | Settled on Stellar | Result |
-|---|---|---|---|---|
-| v2 OWNERSHIP: accept admin of the Curve factory | [0x359502…d2b7](https://sepolia.arbiscan.io/tx/0x359502c1ed8540121bdcc316195c7bed8b3409afc65210b05b55684ddeafd2b7), 22 Dec 09:31:44 | [1d6c10…c81d](https://stellar.expert/explorer/testnet/tx/1d6c10f7f560ada5abdb21b5f7bb77ed1b11c7ab4a926bfbdbaa742b8e0dc81d), 09:32:22 (38 s later) | [1cdcc2…238e](https://stellar.expert/explorer/testnet/tx/1cdcc22744082b6f0cc5c640532f58c4c60b0029d016f201fe204bd73932238e), 09:47:37 | `factory.admin()` moved from the 3-of-5 multisig `GBHA…VNLA` to the v2 Agent `CABR…MXGP` |
-| v2 PARAMETER: set the pool fee | [0xce036f…7ac3](https://sepolia.arbiscan.io/tx/0xce036f429686174055b0756bcf9404ec9d60d566b8dcac3a072a4530fbd57ac3), 22 Dec 10:02:28 | [f9e2eb…56bb](https://stellar.expert/explorer/testnet/tx/f9e2eb37b42eaa04522074ef79237217d2ef0dcdfb8e30ebe2605554f6a556bb), 23 Dec 02:01:47, delivered by hand (see below) | [2ec663…eb20](https://stellar.expert/explorer/testnet/tx/2ec663151e3b5c3bc7594da0f4ef4d62e40ddeba6e4e280ab21d37dbd875eb20), 23 Dec 02:07:02 | `pool.fee()` went from 500000 to 1000000 (0.005% to 0.01%) |
-| v2 PARAMETER: ramp A to 1500 | [0xc01f1f…a834](https://sepolia.arbiscan.io/tx/0xc01f1febc01d9adf833385ae63d22b37ed1f6344d91a1c8828c2e17f2c03a834), 23 Dec 02:10:04 | [72252f…14d9](https://stellar.expert/explorer/testnet/tx/72252f57f9f13feb74e57cee3b274cc4958a93bbca4d60c095aa186ebdfb14d9), 02:10:32 | Still queued (see below) | Never ran |
-| v2 PARAMETER: ask for a factory admin call | [0xa4a575…de0e](https://sepolia.arbiscan.io/tx/0xa4a575005036f804b874dbfc2f92297d660dc04aed2cdee5cf00e4892424de0e), 23 Dec 02:20:34 | [4a984c…d948](https://stellar.expert/explorer/testnet/tx/4a984c0061beeb130e239dcfd3f30c80e2acc96bfe5e9a3e70845309f8e0d948), 02:21:07 | Refused on arrival: reason 108 `FunctionNotAllowed` | Nothing ran; the lane moved on |
-| v2 PARAMETER: a body that is not valid XDR | [0xebf4e0…bcbc](https://sepolia.arbiscan.io/tx/0xebf4e0805c7700682297ef71a9f844d5ee23a58eda3ae0989e8673084b1cadbc), 23 Dec 02:24:33 | [d242b3…bb02](https://stellar.expert/explorer/testnet/tx/d242b31bf734124e21145579920533ab803029403209c587cad6c3f38c1bbb02), 02:25:02 | Refused on arrival: reason 109 `BadBody` | Nothing ran; the lane moved on |
-| v2 PARAMETER: set the fee to 0.4%, vetoed | [0xcfd2f1…dc45](https://sepolia.arbiscan.io/tx/0xcfd2f1724ecf9d88f629cea0b6131ad3954ee5d5096e17379a29bd6e1b83dc45), 23 Dec 02:28:37 | [7faffc…ea96](https://stellar.expert/explorer/testnet/tx/7faffcb701487bc5063b6db4f6dc8ce86a8427ab2fd867ca364802ad088aea96), 02:28:57, eta 02:33:57 | Cancelled by the guardian at 02:29:02 ([ab85f1…4022](https://stellar.expert/explorer/testnet/tx/ab85f187ea144e41cc9d200bede4b901edab6f8cf2ff8f5378aa0bda0f934022)) | Nothing ran; the fee stayed 1000000 |
-| v2 OWNERSHIP: offer the factory to the v3 Agent | [0x5097c8…d74b](https://sepolia.arbiscan.io/tx/0x5097c8972291155212e4357ffa8b336c8bf4dcfd00e44ceab0728b0560abd74b), 23 Dec 03:59:07 | [07ebea…e825](https://stellar.expert/explorer/testnet/tx/07ebeada1a782e4ff918d38fc238eda8303e82649882e234c2f90fe45973e825), 03:59:33 (26 s later) | [e560ba…8c54](https://stellar.expert/explorer/testnet/tx/e560ba3aeaf2afa67b287d30b3762b240d0a5a04a8c593aaf03a6bb2d9138c54), 04:14:48 | `factory.future_admin()` became the v3 Agent `CAY7…74JE` |
-| v3 OWNERSHIP: accept admin, send admin fees to the Agent | [0xa46564…6a56](https://sepolia.arbiscan.io/tx/0xa46564abba439637f0016175a66401fe3c7caa0c0e8e35a6ba34d946e9e66a56), 23 Dec 04:19:07 | [42de5c…9b26](https://stellar.expert/explorer/testnet/tx/42de5cfaa409a57be52b17e058279fcfb2d41d8340af967ed680b0591d839b26), 04:19:38 | [fa947b…baf6](https://stellar.expert/explorer/testnet/tx/fa947b887d21d23a67cae019d490e5ab4ab65fc714da7359421a1ab50f2fbaf6), 04:34:53 | `factory.admin()` and `factory.fee_receiver()` became the v3 Agent; the fee receiver had been the multisig |
-| v3 PARAMETER: set the pool fee | [0x104780…f6bb](https://sepolia.arbiscan.io/tx/0x10478062e08e193e208ba2b1028a184fec9e7e1698c3d920691d98a2af1df6bb), 23 Dec 04:39:22 | [c517e1…efcd0](https://stellar.expert/explorer/testnet/tx/c517e17e70fbdb8e514607d55853e9516379db1cef49c9b3c47e0643956efcd0), 04:39:58 | [fe0bbc…2e44](https://stellar.expert/explorer/testnet/tx/fe0bbca10025d893cff4debba538c1d7bff7c77fd8f6847c8f5e021af4352e44), 04:45:13 | `pool.fee()` went from 1000000 to 2000000 (0.01% to 0.02%) |
-| v3 OWNERSHIP: offer the factory to the v4 Agent | [0xce5e21…8dc3](https://sepolia.arbiscan.io/tx/0xce5e210fe5ae3f23c21610108da6800666e5965462cb4c99a937deedaf4d8dc3), 23 Dec 05:53:24 | [9634ec…68b8](https://stellar.expert/explorer/testnet/tx/9634ecfaf7ed37026d1b9049a9424d62b295efcdc3fb912b6610b894078368b8), 05:54:43 | [217a45…c31b](https://stellar.expert/explorer/testnet/tx/217a45e7acca3a96f3da7afddf877cc247a156d7123938e5a92610367e27c31b), 06:09:58 | `factory.future_admin()` became the v4 Agent `CDYJ…Z52F` |
-| v4 OWNERSHIP: accept admin, send admin fees to the Agent | [0xfe9866…6ad9](https://sepolia.arbiscan.io/tx/0xfe986684ec0805aeab0cb4b76d14182f5b218ebbd511d778eea907adba406ad9), 23 Dec 06:18:37 | [f7a79d…9826](https://stellar.expert/explorer/testnet/tx/f7a79d6f8f8c31dc941ffc5dd4f2c508e7d7d5a9ac718869a049a2bc93009826), 06:35:18, delivered by hand (see below) | [dd5a70…69fd](https://stellar.expert/explorer/testnet/tx/dd5a700b0ef49be73b2acebde74427463ab7ea91204c215901268567424669fd), 06:50:33 | `factory.admin()` and `factory.fee_receiver()` became the v4 Agent |
-| v4 PARAMETER: ramp A to 1500 over two days | [0x037903…e6dc](https://sepolia.arbiscan.io/tx/0x03790314c780a72b41dbafa2514ad06338a466bd5b973caabef455ba4eb3e6dc), 23 Dec 07:01:24 | [52db79…798a](https://stellar.expert/explorer/testnet/tx/52db79a28e19f18765d85aa117e2fe1dd10f4604fb633a1b368eba1d80e2798a), 07:01:53 | [5825ce…afbb](https://stellar.expert/explorer/testnet/tx/5825ce5ed4fa3a8d0abbfb59486b502ffc2c16ec96d33e9f35fc9c81f3ffafbb), 07:07:08 | The ramp started: `pool.a_precise()` went from 100000 to 100017 in the next minute |
-| v4 EMERGENCY: stop the ramp, one key, no vote | [0x5d4155…f28f](https://sepolia.arbiscan.io/tx/0x5d4155812864267feafdbd5a5fbb8bc3411faa299746c877e8c5da70612bf28f), 23 Dec 07:07:38 | [b92ed9…1c0b](https://stellar.expert/explorer/testnet/tx/b92ed938b431d27c3a0dfe5630804ed14dd9c07aaea18d393d1964765dad1c0b), 07:08:03 | [ec0351…871e](https://stellar.expert/explorer/testnet/tx/ec03515853b8e3e6148b82a8a2f9db8115d837916033653c011d3884ff0b871e), 07:08:18 | No delay on this lane. A stopped at 100020 (`a_precise`) instead of climbing to 150000 |
+The dashboard has a page for every message, with each step, its time and its transaction. This is the fee change:
 
-- Times are UTC, December 2026. Every arrival except the two hand deliveries was made by LayerZero's own executor.
-- Most of the time between arrival and execution is the lane's delay: 15 minutes for OWNERSHIP, 5 for PARAMETER, none for EMERGENCY.
-- The proposal and vote transactions are in `runs.json` too.
-- **Two messages were delivered by hand: v2 set-fee and v4 take-over.**
-  - LayerZero's executor refused it on 22 Dec: "Gas limit exceeded: simulated 79777259 stroops > profiled 6803686 stroops". The first delivery that day had been charged 2,648,733 stroops (the accept-ownership arrival above). We did not find what made the second one look so expensive, and the executor does not retry a failed message.
-  - Delivery on Stellar is permissionless, so on 23 Dec we sent it with `npm run deliver`; it was charged 299,096 stroops. The Relayer ran the same checks as for any delivery. `runs.json` records it as `deliveredBy`.
-  - The v4 take-over hit the same refusal on 23 Dec: "Gas limit exceeded: simulated 10723466 stroops > profiled 6806422 stroops" (LayerZero Scan, guid `0x4b5c6e…b0bb`). The DVN had verified it, so we delivered it the same way, 17 minutes after it was sent.
-- **The v2 `ramp_a` never ran.** It was queued before Curve's minimum ramp time had passed, so Curve refused it with `StateRampTooSoon` (10203), and it held the v2 PARAMETER lane. Curve's admin then moved to v3, so the v2 Agent can no longer make the call: `runs.json` records the last attempt failing with missing authorization. Anyone can expire it after its deadline, 30 Dec 2026 02:10 UTC. This is item 1 in [docs/REVIEW.md](docs/REVIEW.md): v3 keeps PARAMETER messages for one day, and `vote.ts` now runs every call as the Agent before it starts a vote.
+[![The dashboard page for the fee change: voted, verified, queued, executed and changed, each with its time and transaction. The pool fee goes from 0.01% to 0.02%.](docs/img/fee-change.png)](https://writ-web.vercel.app/#/app/m/v3-parameter-0)
 
-### Upgrading Writ: v2 to v3 to v4
+One key holds every vote on this deployment, so the DAO is staged. The refused message and the veto were sent on purpose. LayerZero's executor also refused two messages, and we delivered those by hand.
 
-Writ's settings are fixed at deploy, so a new version means a new Relayer and Agent. On 23 Dec we did this twice, each time after a pass of our own review ([docs/REVIEW.md](docs/REVIEW.md)). Curve's admin moved across with two votes each time, without the multisig:
-
-1. Through the old version: `factory.commit_transfer_ownership(new Agent)`.
-2. Through the new version: `factory.accept_transfer_ownership()`, then `factory.set_fee_receiver(new Agent)` in the same message.
-
-The commands: `npm run retire`, the three deploy steps, `npm run vote -- move-admin <new agent> --previous`, `npm run vote -- take-over`.
-
-### Admin fees go to the DAO's Agent
-
-After the v3 take-over, the factory's fee receiver was the v3 Agent. **Staged:** the testnet pool has no other traders, so we sent four swaps of 10,000 tokens from our own deployer account. Then a fresh account with no role called `withdraw_admin_fees`, which needs no signature ([a545ad…7309](https://stellar.expert/explorer/testnet/tx/a545ad5d4181ecfa3ca11fc93ae4b19749fe82d2eb8a29f3a761a93463057309)). The Agent's balances went from 0 to 1.0024795 TUSDA and 1.0022783 TUSDB. Everything is in `evidence/fees.json` (`npm run fees`).
-
-The scope tables have no token transfers, so these fees stay in the v3 Agent for good, even though the fee receiver is now the v4 Agent. A deployment that should pass fees on needs a token transfer in its scope table.
-
-### Handing over the keys (v4)
-
-- **Relayer on Stellar:** endpoint delegate removed ([8a9f61…a4b9](https://stellar.expert/explorer/testnet/tx/8a9f611ab92bdbe840abde4ba08bd0794952031d85a72cff2478743a0aaca4b9)); LayerZero owner renounced ([bd4e5c…455a](https://stellar.expert/explorer/testnet/tx/bd4e5ccfbb550374b7e31c59307b7eeeca81e4fe326237fc9e976e3d484a455a)).
-- **Broadcaster on Arbitrum Sepolia:** LayerZero delegate and owner moved to the OWNERSHIP Governor ([0x5a565b…ca9f](https://sepolia.arbiscan.io/tx/0x5a565b38db8cf5104ac0c5a1fe09311d2d195ea00f352c002644eaab2497ca9f), [0x5b5bf5…1503](https://sepolia.arbiscan.io/tx/0x5b5bf5e5bfc73c14726a5d4d947472cacc225d496a77e49c9376ed3267e51503)).
-
-`npm run status` reads each of these from current state. It also simulates the guardian calling `skip` with no later nonce verified, and expects `NothingToSkip` (118). The same steps for v3 are in `deployments/testnet.json` under `previous`, and for v1 and v2 under `history`.
+[docs/TESTNET.md](docs/TESTNET.md) has all thirteen with their transactions on both chains, the hand deliveries, the upgrades from v2 to v4, the admin fees and how the deployer's keys were given up.
 
 ### Attacks
 
-Our last `npm run challenge` ran against v4 at Stellar testnet ledger 6,422,061 (24 Dec 2026, 17:39 UTC): 27 of 27 attempts refused. The script first makes a control call that the attacker is allowed to make, and stops if that is refused. An earlier version of the script had a bug that this control now catches (item 13 in [docs/REVIEW.md](docs/REVIEW.md)).
+You can try to break it from the browser, on the dashboard's [Security page](https://writ-web.vercel.app/#/app/security). Each refusal comes from the contracts themselves:
 
-You can also run six of these attacks from the browser, on the dashboard's Security page. Each refusal comes from the contracts themselves:
+[![The Security page after a run: six attacks, all refused, and one control call that was accepted.](docs/img/attacks.png)](https://writ-web.vercel.app/#/app/security)
 
-| Attempt | Refused with |
-|---|---|
-| Take the Curve factory, change the pool fee, or order the Agent directly | missing authorization |
-| Deliver a message LayerZero never verified | endpoint `InvalidNonce` |
-| Send from a contract other than the Broadcaster | OApp `OnlyPeer` |
-| Cancel a queued decision without the guardian key | missing authorization |
-| Run an executed decision again | Writ `NotQueued` |
-| Point the Relayer at another sender, become its delegate, or grant yourself a role | LayerZero access `Unauthorized` |
-| Change the Relayer's LayerZero config or receive library, skip or erase a message | endpoint `Unauthorized` |
-| Claim ownership of the Relayer, change its storage lifetimes | `NoPendingTransfer`, `AuthorizerNotFound` (no owner left) |
-| Upgrade the Relayer's code | no such function |
-| Send a decision without a vote, re-point or take the Broadcaster, become its delegate | `NotAdmin`, `OwnableUnauthorizedAccount` |
-| Resend a decision with a body other than the one voted on | `NotSent` |
-| Execute a proposal that was never made, call through the Governor, lower its quorum | `GovernorNonexistentProposal`, `GovernorOnlyExecutor` |
-| Change the Broadcaster's send library or DVN config | endpoint `LZ_Unauthorized` |
+`npm run challenge` tries 27 attacks from the command line. Our last run was against v4 at Stellar testnet ledger 6,422,061 (24 Dec 2026, 17:39 UTC): 27 of 27 attempts refused. The script first makes a control call that the attacker is allowed to make, and stops if that is refused. An earlier version of the script had a bug that this control now catches (item 13 in [docs/REVIEW.md](docs/REVIEW.md)). The full list is in [docs/TESTNET.md](docs/TESTNET.md#attacks).
 
 The workflow in `.github/workflows/testnet.yml` runs `keepalive`, `status` and `challenge` every six hours, with no keys.
 
@@ -216,20 +185,7 @@ Writ can govern a Soroban contract if its admin is an address, it checks that ad
 
 A real deployment should also pin its DVNs before it drops the owner role (see [Limits](#limits)).
 
-## How it works
-
-```
-Arbitrum Sepolia                              Stellar testnet
-Governor vote passes
-  -> Broadcaster.broadcast(body)
-     lane from msg.sender, nonce per lane
-     LayerZero V2  ------------------------>  DVN verifies, executor calls Relayer.lz_receive
-                                                 peer and nonce checks, body decoded, scope checked
-                                                 queued with eta = now + lane delay
-                                              guardian may cancel before the eta
-                                              anyone calls Relayer.execute after the eta
-                                                 -> Agent -> Curve factory or pool admin call
-```
+## What the contracts enforce
 
 There are three lanes, as in Curve's xgov:
 
@@ -339,7 +295,7 @@ web/         the open vote and the dashboard, a static site that reads testnet l
 api/         ballot.ts, the one server function: puts signed ballots on Arbitrum Sepolia
 evidence/    runs.json, open.json, fees.json and challenge.json, written by the scripts, never by hand
 deployments/ testnet.json
-docs/        DESIGN.md and REVIEW.md
+docs/        DESIGN.md, REVIEW.md, TESTNET.md and the images on this page
 .github/     CI (tests, typecheck, web build) and the six-hourly testnet check
 ```
 

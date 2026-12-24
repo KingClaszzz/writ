@@ -191,7 +191,7 @@ export function headline(m: Msg): { sentence: string; total: string } {
       const runDone = m.run?.stellar?.doneAt ? Date.parse(m.run.stellar.doneAt) / 1000 : NaN;
       const done = it ? it.doneAt : Number.isFinite(runDone) ? runDone : null;
       const total = m.sentAt && done ? done - m.sentAt : null;
-      const what = c ? `The ${c.label.toLowerCase()} changed on Stellar testnet` : "Executed on Stellar testnet";
+      const what = c ? `The ${c.label.charAt(0).toLowerCase() + c.label.slice(1)} changed on Stellar testnet` : "Executed on Stellar testnet";
       return {
         sentence: total !== null ? `${what} ${dur(total)} after ${from}.` : done ? `${what} at ${utc(done)}.` : `${what}.`,
         total: total !== null ? `${dur(total)} end to end${it ? `, ${delay(it.eta - it.queuedAt)} of it the lane’s delay` : ""}` : "",
