@@ -32,9 +32,17 @@ export async function simulate(net: Net, contract: string, fn: string, args: xdr
     .addOperation(new Contract(contract).call(fn, ...args))
     .setTimeout(30)
     .build();
-  const sim = await servers[net].simulateTransaction(tx);
-  if (rpc.Api.isSimulationError(sim)) throw new Error(sim.error.split("\n")[0]);
-  return { val: sim.result ? sim.result.retval : null, ledger: sim.latestLedger };
+  for (let i = 1; ; i++) {
+    try {
+      const sim = await servers[net].simulateTransaction(tx);
+      if (rpc.Api.isSimulationError(sim)) throw new Error(sim.error.split("\n")[0]);
+      return { val: sim.result ? sim.result.retval : null, ledger: sim.latestLedger };
+    } catch (e: any) {
+      // The contract's own answer is final. A busy public RPC ("preflight queue full") is worth asking again.
+      if (i === 4 || String(e?.message).startsWith("HostError")) throw e;
+      await new Promise((r) => setTimeout(r, i * 700));
+    }
+  }
 }
 
 export const native = (v: xdr.ScVal | null): any => (v ? scValToNative(v) : null);
@@ -59,16 +67,28 @@ export async function instance(id: string): Promise<Instance> {
 
 export const EVM_RPC = "https://sepolia-rollup.arbitrum.io/rpc";
 
+const EVM_BACKUP = "https://arbitrum-sepolia-rpc.publicnode.com";
+
+/** One JSON-RPC call on Arbitrum Sepolia. Asks a second public RPC when the first does not answer. */
+export async function evmRpc(method: string, params: unknown[]): Promise<any> {
+  let last: unknown;
+  for (const url of [EVM_RPC, EVM_BACKUP, EVM_RPC]) {
+    try {
+      const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+      const j = await r.json();
+      if (!j.error) return j.result;
+      last = new Error(j.error.message ?? `${method} failed`);
+      if (j.error.code === 3) break; // the contract reverted
+    } catch (e) {
+      last = e;
+    }
+  }
+  throw last;
+}
+
 /** eth_call on Arbitrum Sepolia; returns the raw 0x result. */
 export async function ethCall(to: string, data: string): Promise<string> {
-  const r = await fetch(EVM_RPC, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to, data }, "latest"] }),
-  });
-  const j = await r.json();
-  if (j.error) throw new Error(j.error.message ?? "eth_call failed");
-  return String(j.result);
+  return String(await evmRpc("eth_call", [{ to, data }, "latest"]));
 }
 
 /** Runs tasks with at most `n` in flight, so one page load does not open dozens of requests at once. */

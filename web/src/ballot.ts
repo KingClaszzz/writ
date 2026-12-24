@@ -2,7 +2,7 @@
 // Arbitrum Sepolia gas, and this tab runs the result on Stellar with an account friendbot funds.
 // Everything shown is read from the two chains, so a second visitor sees the same round.
 import { Contract, Keypair, Networks, TransactionBuilder, rpc, xdr } from "@stellar/stellar-sdk";
-import { EVM_RPC, TESTNET_RPC, arg, ethCall, native, parseItem, simulate, type Item } from "./chain";
+import { TESTNET_RPC, arg, ethCall, evmRpc, native, parseItem, simulate, type Item } from "./chain";
 import { D, EVM_EID, link } from "./data";
 import { dur, esc } from "./format";
 import { icon } from "./ui";
@@ -60,17 +60,12 @@ const closedCache = new Map<number, Closed>();
 
 // ---------- reads ----------
 
-async function evmRpc(method: string, params: unknown[]) {
-  const r = await fetch(EVM_RPC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
-  const j = await r.json();
-  if (j.error) throw new Error(j.error.message ?? `${method} failed`);
-  return j.result;
-}
-
 async function closedLog(round: number): Promise<Closed | null> {
   const hit = closedCache.get(round);
   if (hit) return hit;
-  const logs = await evmRpc("eth_getLogs", [{ address: O!.ballot, topics: [CLOSED, "0x" + word(round)], fromBlock: "0x" + O!.ballotBlock.toString(16), toBlock: "latest" }]);
+  const from = (block: number) => evmRpc("eth_getLogs", [{ address: O!.ballot, topics: [CLOSED, "0x" + word(round)], fromBlock: "0x" + block.toString(16), toBlock: "latest" }]);
+  // The backup RPC only searches 50,000 blocks at a time, about three and a half hours.
+  const logs = await from(O!.ballotBlock).catch(async () => from(Number(await evmRpc("eth_blockNumber", [])) - 49_000));
   if (!logs.length) return null;
   const w = logs[0].data.slice(2).match(/.{64}/g)!.map((x: string) => Number(BigInt("0x" + x) & 0xffffffffn));
   const c = { tx: logs[0].transactionHash, choice: w[0], tally: w.slice(1, 4) };
@@ -85,6 +80,8 @@ async function read(): Promise<View> {
   const [[round], [closesAt], [nextOpensAt], fee] = await Promise.all([call("0x146ca531"), call("0x39a3a99a"), call("0x8f548e04"), simulate("testnet", O!.pool, "fee")]);
   const shown = mine?.round ?? (closesAt || !round ? round : round - 1);
   const [tally, closed, item] = await Promise.all([call("0x0c8ec717" + word(shown)), shown < round ? closedLog(shown) : null, shown < round ? itemOf(shown) : null]);
+  // The last round is out of the RPC's reach: show the next one, so the visitor can still vote.
+  if (shown < round && !closed && !mine) return { round, closesAt, nextOpensAt, tally: [0, 0, 0], fee: String(native(fee.val)), shown: round, closed: null, item: null };
   return { round, closesAt, nextOpensAt, tally, fee: String(native(fee.val)), shown, closed, item };
 }
 
@@ -124,10 +121,10 @@ async function mined(tx: string) {
   throw new Error("RpcFailed");
 }
 
-/** Ends a finished round. Another tab may do it first; that is fine. */
+/** Ends a finished round. Another tab may do it first; that is fine. The caller asks again if an RPC was busy. */
 async function closeRound() {
   const tx = await relay({ close: true }).catch((e) => {
-    if (e.message === "StillOpen") return null;
+    if (["StillOpen", "RpcFailed"].includes(e.message)) return null;
     throw e;
   });
   if (tx) await mined(tx).catch(() => null);
@@ -191,7 +188,12 @@ async function deliver(round: number): Promise<string | null> {
 async function settle() {
   const m = mine!;
   while (mine === m && !m.executeTx) {
-    const [queue, exec] = native((await simulate("testnet", O!.relayer, "nonces", [arg.u32(PARAMETER)])).val).map(Number);
+    const nonces = await simulate("testnet", O!.relayer, "nonces", [arg.u32(PARAMETER)]).catch(() => null);
+    if (!nonces) {
+      await sleep(4000);
+      continue;
+    }
+    const [queue, exec] = native(nonces.val).map(Number);
     if (exec > m.round) return; // another tab ran it
     if (queue <= exec) {
       if (now() > (m.sentAt ?? now()) + PATIENCE) {
@@ -199,9 +201,11 @@ async function settle() {
         if (tx && exec === m.round) m.deliverTx = tx;
       }
     } else {
-      const it = await itemOf(exec);
+      const it = await itemOf(exec).catch(() => null);
       if (it && now() > it.deadline) await send(O!.relayer, "expire", [arg.u32(PARAMETER), arg.u64(exec)]).catch(() => null);
       else if (it && now() > it.eta + 1) {
+        // An earlier round may have changed the fee since the visitor voted.
+        if (exec === m.round) m.feeBefore = await simulate("testnet", O!.pool, "fee").then((f) => String(native(f.val)), () => m.feeBefore);
         const tx = await send(O!.relayer, "execute", [arg.u32(PARAMETER), arg.u64(exec)]).catch(() => null);
         if (tx && exec === m.round) m.executeTx = tx;
         continue;
@@ -240,7 +244,8 @@ async function castVote(choice: number) {
     await mined(tx);
     m.voteTx = tx;
     await refresh();
-    while ((await read()).round === m.round) {
+    // The ballot is on chain now, so a read that fails is only a reason to read again.
+    while (((await read().catch(() => null))?.round ?? m.round) === m.round) {
       if (view!.closesAt && now() > view!.closesAt + 1) await closeRound();
       await sleep(1500);
     }
@@ -371,7 +376,7 @@ async function watch() {
   last = "";
   while (document.querySelector("[data-ballot]") || (mine && !finished())) {
     const busy = mine && !finished();
-    if (!document.hidden || busy) await refresh();
+    if (!view || !document.hidden || busy) await refresh();
     // A voter may have left before their round ended. Anyone may close it, so an open page does.
     if (!busy && view?.closesAt && now() > view.closesAt + 8 && !document.hidden) await closeRound().catch(() => {});
     const soon = view && (view.closesAt > 0 || view.item?.status === "Queued" || now() < view.nextOpensAt);
@@ -385,6 +390,9 @@ async function watch() {
 }
 
 export function installBallot(root: HTMLElement) {
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && document.querySelector("[data-ballot]")) void refresh();
+  });
   root.addEventListener("click", (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-vote]");
     if (b && b.getAttribute("aria-disabled") !== "true" && view) void castVote(Number(b.dataset.vote));

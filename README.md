@@ -4,7 +4,7 @@ Writ makes a DAO vote on an EVM chain the admin key of a Soroban contract. A pas
 
 On Stellar testnet, Writ is the admin of a Curve StableSwap factory and pool, built from Curve's own mainnet wasm, and it receives that pool's admin fees. The votes happen on Arbitrum Sepolia.
 
-**You can vote yourself.** The web page has an open ballot on a second Curve pool. Pick a fee, and the pool on Stellar changes about two minutes later. You need no wallet and no funds ([how it works](#the-open-vote)).
+**You can vote yourself** at [writ-web.vercel.app](https://writ-web.vercel.app). The page has an open ballot on a second Curve pool. Pick a fee, and the pool on Stellar changes about two minutes later. You need no wallet and no funds ([how it works](#the-open-vote)).
 
 **Who it is for:** teams whose DAO already votes on an EVM chain and whose contracts on Stellar are still run by a multisig.
 
@@ -18,7 +18,7 @@ We reviewed our own code three times, which is not an external audit. Each pass 
 
 | Question | Where to look |
 |---|---|
-| **Working product:** does it build, run and do what this file says? | Cast a vote on the web page. Then `npm install`, `npm run status` and `npm run challenge`, with no keys |
+| **Working product:** does it build, run and do what this file says? | Cast a vote on [the live page](https://writ-web.vercel.app). Then `npm install`, `npm run status` and `npm run challenge`, with no keys |
 | **Innovation:** is it new for Stellar? | [Prior art](#prior-art): what exists on EVM, Solana and Stellar, and what Writ adds to each |
 | **Market fit:** who is it for? | [Why](#why): teams whose DAO governs their EVM contracts but whose Stellar admin is a multisig. No such team has asked for it yet |
 | **Code quality:** would another developer trust it? | [docs/REVIEW.md](docs/REVIEW.md) lists every bug we found in our own code. 21 Soroban tests, 18 EVM tests, and CI |
@@ -66,7 +66,7 @@ npm run web         # the open vote and the dashboard on http://localhost:5173, 
 | `EVM_RPC` | Another Arbitrum Sepolia RPC for the scripts, if the public one is slow or rate limited. `https://arbitrum-sepolia-rpc.publicnode.com` works |
 | `STELLAR_RPC` | Another Stellar testnet RPC for the scripts |
 | `FORK_RPC` | An Ethereum archive RPC, for the Curve fork test. Set this one in the shell, not in `.env` |
-| `BALLOT_RELAY_KEY` | A testnet key with a little Arbitrum Sepolia ETH, so your own copy can put ballots on chain |
+| `BALLOT_RELAY_KEY` | A testnet key with a little Arbitrum Sepolia ETH, to put ballots on chain yourself. Without it, a local copy uses the relay on the live site |
 | `EVM_PRIVATE_KEY`, `STELLAR_*`, `CURVE_*`, `TOKEN_ISSUER` | Testnet keys for deploying your own Writ. `npm run keys` creates them, and the relay key too |
 
 `npm run status` checks, among other things, that the code running on testnet is the wasm in `contracts/wasm` (the live hash, the recorded hash and the file's hash must match), that nobody holds the Relayer's LayerZero owner or delegate role, and that every scope entry is in place.
@@ -101,13 +101,13 @@ The votes in the next section were cast by our own key. The open vote is for eve
 4. The Relayer checks the message and holds it for 60 seconds, the shortest delay it allows.
 5. Your tab runs it with a Stellar account that friendbot funded. If LayerZero's executor has not delivered after 90 seconds, the tab delivers it too.
 
-The first three rounds were ours, to test it. From the close on Arbitrum Sepolia, they arrived on Stellar after 27 to 35 seconds and ran after 97 to 157 seconds (`evidence/open.json`). The second was left behind on purpose, and the next voter's tab ran it.
+The first seven rounds were ours, to test it. From the close on Arbitrum Sepolia, they arrived on Stellar after 26 to 35 seconds and ran after 96 to 193 seconds (`evidence/open.json`). The two slowest are rounds whose voter's tab stopped early, round 2 on purpose and round 5 because of a bug in the page that is now fixed. In both cases the next voter's tab ran them.
 
 Nobody can change how it works: the Relayer and the Broadcaster have no owner, the three calls on the ballot were fixed at deploy, and the Agent is the only admin of that factory. `npm run status` checks this. `npm run open -- rounds` reads every round from both chains into `evidence/open.json`, without keys.
 
 **What it does not show:** a fair election. One key has one vote, but keys are free, so one person can cast many. It runs on testnet ETH, and it stops when that runs out; anyone can top up the ballot contract.
 
-A fresh copy has no relay key, so `npm run web` shows the open vote but cannot put a ballot on chain. Vote on the live site, or set `BALLOT_RELAY_KEY` ([environment variables](#how-to-run)).
+A fresh copy has no relay key, so `npm run web` sends your signed ballot through the live site's relay. To use your own, set `BALLOT_RELAY_KEY` ([environment variables](#how-to-run)).
 
 ## What has run on testnet
 
@@ -164,7 +164,7 @@ The scope tables have no token transfers, so these fees stay in the v3 Agent for
 
 ### Attacks
 
-Our last `npm run challenge` ran against v4 at Stellar testnet ledger 6,398,723 (23 Dec 2026, 09:14 UTC): 27 of 27 attempts refused. The script first makes a control call that the attacker is allowed to make, and stops if that is refused. An earlier version of the script had a bug that this control now catches (item 13 in [docs/REVIEW.md](docs/REVIEW.md)).
+Our last `npm run challenge` ran against v4 at Stellar testnet ledger 6,422,061 (24 Dec 2026, 17:39 UTC): 27 of 27 attempts refused. The script first makes a control call that the attacker is allowed to make, and stops if that is refused. An earlier version of the script had a bug that this control now catches (item 13 in [docs/REVIEW.md](docs/REVIEW.md)).
 
 You can also run six of these attacks from the browser, on the dashboard's Security page. Each refusal comes from the contracts themselves:
 

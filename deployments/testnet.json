@@ -446,6 +446,7 @@
     }
   ],
   "open": {
+    "site": "https://writ-web.vercel.app",
     "factory": "CC3T7QRUQMG4LOK4ZCOEUMCCVGXA7DXQH4BRH7TZGFPESVLUVQAWSKTE",
     "factoryTx": "83c1b85b1f4114cc9149dcfe7fc11cb940a7064a5ab3ce9a89687cfe7099ccf2",
     "pool": "CDBJNOAKJKORLIL3Q6ZT6U3JETL4AXGMZ2ZRVNZQWK5G2EL2PJMJDPQF",
