@@ -152,9 +152,13 @@ async function send(contract: string, fn: string, args: xdr.ScVal[]): Promise<st
   const ready = await server.prepareTransaction(tx);
   ready.sign(me);
   const r = await server.sendTransaction(ready);
-  const done = await server.pollTransaction(r.hash, { attempts: 40, sleepStrategy: () => 1000 });
-  if (done.status !== "SUCCESS") throw new Error(`${fn} ${done.status}`);
-  return r.hash;
+  for (let i = 0; i < 40; i++) {
+    const done = await server.getTransaction(r.hash).catch(() => null);
+    if (done?.status === "SUCCESS") return r.hash;
+    if (done?.status === "FAILED") break;
+    await sleep(1000);
+  }
+  throw new Error(`${fn} did not succeed`);
 }
 
 /** Same steps as scripts/deliver.ts: commit the DVN's verification if needed, then call lz_receive. */
@@ -201,11 +205,12 @@ async function settle() {
         if (tx && exec === m.round) m.deliverTx = tx;
       }
     } else {
+      // Read before the item: while the item is still queued, this is the fee it will replace.
+      const fee = await simulate("testnet", O!.pool, "fee").then((f) => String(native(f.val)), () => null);
       const it = await itemOf(exec).catch(() => null);
+      if (fee && it?.status === "Queued" && exec === m.round) m.feeBefore = fee;
       if (it && now() > it.deadline) await send(O!.relayer, "expire", [arg.u32(PARAMETER), arg.u64(exec)]).catch(() => null);
       else if (it && now() > it.eta + 1) {
-        // An earlier round may have changed the fee since the visitor voted.
-        if (exec === m.round) m.feeBefore = await simulate("testnet", O!.pool, "fee").then((f) => String(native(f.val)), () => m.feeBefore);
         const tx = await send(O!.relayer, "execute", [arg.u32(PARAMETER), arg.u64(exec)]).catch(() => null);
         if (tx && exec === m.round) m.executeTx = tx;
         continue;

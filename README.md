@@ -101,7 +101,7 @@ The votes in the next section were cast by our own key. The open vote is for eve
 4. The Relayer checks the message and holds it for 60 seconds, the shortest delay it allows.
 5. Your tab runs it with a Stellar account that friendbot funded. If LayerZero's executor has not delivered after 90 seconds, the tab delivers it too.
 
-The first seven rounds were ours, to test it. From the close on Arbitrum Sepolia, they arrived on Stellar after 26 to 35 seconds and ran after 96 to 193 seconds (`evidence/open.json`). The two slowest are rounds whose voter's tab stopped early, round 2 on purpose and round 5 because of a bug in the page that is now fixed. In both cases the next voter's tab ran them.
+The first nine rounds were ours, to test it. From the close on Arbitrum Sepolia, they arrived on Stellar after 26 to 35 seconds and ran after 96 to 193 seconds (`evidence/open.json`). The two slowest are rounds whose voter's tab stopped early, round 2 on purpose and round 5 because of a bug in the page that is now fixed. In both cases the next voter's tab ran them.
 
 Nobody can change how it works: the Relayer and the Broadcaster have no owner, the three calls on the ballot were fixed at deploy, and the Agent is the only admin of that factory. `npm run status` checks this. `npm run open -- rounds` reads every round from both chains into `evidence/open.json`, without keys.
 
