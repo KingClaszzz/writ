@@ -55,7 +55,7 @@ The scope tables have no token transfers, so these fees stay in the v3 Agent for
 
 ## Attacks
 
-Our last `npm run challenge` ran against v4 at Stellar testnet ledger 6,422,061 (24 Dec 2026, 17:39 UTC): 27 of 27 attempts refused. The script first makes a control call that the attacker is allowed to make, and stops if that is refused. An earlier version of the script had a bug that this control now catches (item 13 in [docs/REVIEW.md](REVIEW.md)).
+Our last `npm run challenge` ran against v4 at Stellar testnet ledger 6,431,050 (25 Dec 2026, 06:08 UTC): 27 of 27 attempts refused. The script first makes a control call that the attacker is allowed to make, and stops if that is refused. Two bugs we found in the script itself are items 13 and 14 in [docs/REVIEW.md](REVIEW.md).
 
 What was tried, and what refused it:
 

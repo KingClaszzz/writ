@@ -25,6 +25,23 @@ export const RPC_URL = process.env.STELLAR_RPC ?? "https://soroban-testnet.stell
 export const PASSPHRASE = Networks.TESTNET;
 export const server = new rpc.Server(RPC_URL);
 
+/** Asks again when a public RPC is busy. For reads only. */
+export async function retry<T>(ask: () => Promise<T>): Promise<T> {
+  for (let i = 1; ; i++) {
+    try {
+      return await ask();
+    } catch (e) {
+      if (i === 5) throw e;
+      await new Promise((r) => setTimeout(r, 500 * i));
+    }
+  }
+}
+// The reads every script uses. A contract's refusal is a normal result here, so it is not asked again.
+for (const name of ["simulateTransaction", "getLatestLedger", "getLedgerEntries"] as const) {
+  const ask = (server[name] as (...a: unknown[]) => Promise<unknown>).bind(server);
+  Object.assign(server, { [name]: (...a: unknown[]) => retry(() => ask(...a)) });
+}
+
 export const STELLAR_EID = 40600;
 // The vote runs on Arbitrum Sepolia. Ethereum Sepolia (40161) was the first choice; see docs/DESIGN.md.
 export const SOURCE_EID = 40231;

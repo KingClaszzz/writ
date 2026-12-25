@@ -1,12 +1,12 @@
 // Read-only health check of the testnet deployment. Needs no keys.
 //   npm run status
 import { Account, Contract as SorobanContract, Keypair, TransactionBuilder, rpc, StrKey } from "@stellar/stellar-sdk";
-import { Contract, JsonRpcProvider, ZeroAddress, formatEther } from "ethers";
+import { Contract, ZeroAddress, formatEther } from "ethers";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { PASSPHRASE, ROOT, SOURCE_EID, STELLAR_EID, LANES, read, sv, server, xdr, deployments } from "./lib.ts";
-import { EVM_RPC } from "./evm.ts";
+import { PASSPHRASE, ROOT, SOURCE_EID, STELLAR_EID, LANES, read, retry, sv, server, xdr, deployments } from "./lib.ts";
+import { EVM_RPC, ReadProvider } from "./evm.ts";
 
 const D = deployments();
 const checks: [string, boolean, string][] = [];
@@ -25,7 +25,7 @@ async function liveWasm(id: string) {
 const { relayer, agent, endpoint } = D.writ;
 const { factory, pool } = D.curve;
 
-const registry = await (await fetch("https://metadata.layerzero-api.com/v1/metadata/deployments")).json();
+const registry: any = await retry(async () => (await fetch("https://metadata.layerzero-api.com/v1/metadata/deployments")).json());
 const regEndpoint = registry["stellar-testnet"]?.deployments?.find((x: any) => String(x.eid) === "40600")?.endpointV2?.address;
 check("LayerZero endpoint matches the registry", regEndpoint === endpoint, endpoint);
 check("Agent obeys the Relayer", (await read(agent, "relayer")) === relayer, agent);
@@ -55,7 +55,7 @@ if (D.evm?.broadcaster) {
   const want = Buffer.alloc(32);
   Buffer.from(D.evm.broadcaster.slice(2), "hex").copy(want, 12);
   check("Relayer peer is the Broadcaster", !!peer && Buffer.from(peer).equals(want), D.evm.broadcaster);
-  const evm = new JsonRpcProvider(EVM_RPC);
+  const evm = new ReadProvider(EVM_RPC);
   const b = new Contract(D.evm.broadcaster, ["function peers(uint32) view returns (bytes32)", "function owner() view returns (address)", "function endpoint() view returns (address)"], evm);
   const p = await b.peers(STELLAR_EID);
   check("Broadcaster peer is the Stellar Relayer", p === "0x" + Buffer.from(StrKey.decodeContract(relayer)).toString("hex"), p);
@@ -84,7 +84,7 @@ for (const [name, id, recorded, file] of [["Relayer", relayer, D.writ.relayerWas
 // The open demo: the public ballot is the only thing that can still move its pool.
 if (D.open?.lockedAt) {
   const o = D.open;
-  const evm = new JsonRpcProvider(EVM_RPC);
+  const evm = new ReadProvider(EVM_RPC);
   const b = new Contract(o.broadcaster, ["function owner() view returns (address)", "function parameterAdmin() view returns (address)", "function quote(bytes,uint128) view returns (uint256)"], evm);
   const ballot = new Contract(o.ballot, ["function round() view returns (uint64)", "function gas() view returns (uint128)", "function bodies(uint256) view returns (bytes)"], evm);
   const [openAdmin, openAgent, openOwner, openDelegate, bOwner, voter] = await Promise.all([

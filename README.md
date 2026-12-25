@@ -59,7 +59,8 @@ npm run web         # the open vote and the dashboard on http://localhost:5173, 
 - It creates a random Stellar account and a random EVM address, and funds neither.
 - On Stellar it simulates each attempt against the current ledger with auth enforced. The attacker signs only for itself.
 - On Arbitrum Sepolia it sends each attempt as an `eth_call`.
-- It writes the result to `evidence/challenge.json` and exits with code 1 if any attempt would go through.
+- Only an error from the contracts counts as a refusal. If a public RPC is busy, the script asks again, and says so if it still gets no answer.
+- It writes the result to `evidence/challenge.json` and exits with code 1 if any attempt would go through or gets no answer.
 
 **Tests:**
 
@@ -151,7 +152,7 @@ You can try to break it from the browser, on the dashboard's [Security page](htt
 
 [![The Security page after a run: six attacks, all refused, and one control call that was accepted.](docs/img/attacks.png)](https://writ-web.vercel.app/#/app/security)
 
-`npm run challenge` tries 27 attacks from the command line. Our last run was against v4 at Stellar testnet ledger 6,422,061 (24 Dec 2026, 17:39 UTC): 27 of 27 attempts refused. The script first makes a control call that the attacker is allowed to make, and stops if that is refused. An earlier version of the script had a bug that this control now catches (item 13 in [docs/REVIEW.md](docs/REVIEW.md)). The full list is in [docs/TESTNET.md](docs/TESTNET.md#attacks).
+`npm run challenge` tries 27 attacks from the command line. Our last run was against v4 at Stellar testnet ledger 6,431,050 (25 Dec 2026, 06:08 UTC): 27 of 27 attempts refused. The script first makes a control call that the attacker is allowed to make, and stops if that is refused. Two bugs we found in the script itself are items 13 and 14 in [docs/REVIEW.md](docs/REVIEW.md). The full list is in [docs/TESTNET.md](docs/TESTNET.md#attacks).
 
 The workflow in `.github/workflows/testnet.yml` runs `keepalive`, `status` and `challenge` every six hours, with no keys.
 
@@ -249,9 +250,10 @@ We searched GitHub on 22 Dec 2026 and found nothing that relays EVM DAO decision
 - **Testnet only.** No mainnet contract is touched. Mainnet is only read, to show who holds Curve's admin today, and forked locally in the test above.
 - **The DAO is staged.** One key holds every vote token on Arbitrum Sepolia and is also the EMERGENCY key, and the guardian is the same operator. The Governors use demo settings (proposal threshold 0, a 1-block delay, a vote of about 3 minutes) that are only safe because one key holds the supply; a real token needs a real threshold, delay, period and quorum, and a timelock. The testnet "3-of-5 multisig" that held Curve's admin before Writ had all five keys in our own `.env`. This demo shows the mechanism, not a decentralised DAO.
 - **One DVN, LayerZero's defaults.** The Relayer uses LayerZero's default receive config for Arbitrum Sepolia to Stellar: ULN302, one required DVN (LayerZero Labs), 5 confirmations.
+  - Kelp DAO lost about $292 million in April 2026 on a LayerZero route with a single DVN ([The Block](https://www.theblock.co/post/398204/kelp-dao-shifts-blame-layerzero)). One DVN is fine for a testnet demo and not for real funds.
   - Its owner and delegate are gone, so Writ cannot pin that config. LayerZero can still change its defaults.
   - A production deployment should pin at least two independent DVNs before giving up its owner.
-  - The guardian's window is there to stop a forged message before it runs.
+  - If a forged message did get through, the scope table would still limit what it can call, and the guardian could cancel it during the delay.
 - **The guardian is trusted not to block.** It can cancel every OWNERSHIP and PARAMETER decision, including one that would replace it. It should be a multisig held by people other than the voters. On testnet it is one key, and the one veto above was sent by our script; nothing watches the queue.
 - **The guardian cannot cancel EMERGENCY messages.** That lane has no delay, so there is nothing to cancel in time. Its scope is `stop_ramp_a` only, which can only stop a change. The guardian could skip one that is stuck behind a verified message, and anyone could resend it.
 - **A message whose calls always fail blocks its lane** until its deadline. After that, anyone can expire it. Curve's xgov behaves the same way. v3 keeps PARAMETER messages for one day, and `vote.ts` simulates every call before a vote starts.

@@ -7,11 +7,11 @@
 // only what the attacker can sign (its own account). The refusal printed is the network's.
 // EVM attempts are eth_calls from a random address on Arbitrum Sepolia.
 import { Account, Contract, Keypair, TransactionBuilder, rpc, xdr } from "@stellar/stellar-sdk";
-import { Contract as EvmContract, JsonRpcProvider, Wallet, ZeroHash, randomBytes } from "ethers";
+import { Contract as EvmContract, Wallet, ZeroHash, randomBytes } from "ethers";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, PASSPHRASE, SOURCE_EID, LANES, server, sv, read, deployments, encodeBody, latestLedger } from "./lib.ts";
-import { EVM_RPC } from "./evm.ts";
+import { EVM_RPC, ReadProvider } from "./evm.ts";
 
 const D = deployments();
 const { relayer, agent, endpoint } = D.writ;
@@ -51,7 +51,13 @@ function tx(contract: string, fn: string, args: xdr.ScVal[], auth?: unknown[]) {
   return new TransactionBuilder(new Account(attacker.publicKey(), "0"), { fee: "100", networkPassphrase: PASSPHRASE }).addOperation(op).setTimeout(60).build();
 }
 
-// Returns the refusal, or null if the call would go through.
+/** The contract's own error. Anything else that went wrong is not a refusal. */
+function refusal(error: string): string {
+  if (!error.includes("HostError")) throw new Error(error);
+  return error;
+}
+
+// Returns the refusal, or null if the call would go through. Throws if the network gave no verdict.
 async function stellar(contract: string, fn: string, args: xdr.ScVal[]): Promise<string | null> {
   const rec = await server.simulateTransaction(tx(contract, fn, args), undefined, "record");
   // Record mode skips auth checks, so a later check can fail first. Report what a real
@@ -66,12 +72,12 @@ async function stellar(contract: string, fn: string, args: xdr.ScVal[]): Promise
       }),
     });
     const bare = await server.simulateTransaction(tx(contract, fn, args, [self]), undefined, "enforce");
-    return rpc.Api.isSimulationError(bare) ? bare.error : rec.error;
+    return refusal(rpc.Api.isSimulationError(bare) ? bare.error : rec.error);
   }
   // The attacker can only sign as itself: keep source-account entries, drop everyone else's.
   const own = (rec.result?.auth ?? []).filter((a) => a.credentials.type === "sorobanCredentialsSourceAccount");
   const enf = await server.simulateTransaction(tx(contract, fn, args, own), undefined, "enforce");
-  if (rpc.Api.isSimulationError(enf)) return enf.error;
+  if (rpc.Api.isSimulationError(enf)) return refusal(enf.error);
   return null;
 }
 
@@ -80,7 +86,8 @@ async function evm(call: () => Promise<unknown>): Promise<string | null> {
     await call();
     return null;
   } catch (e: any) {
-    return e.revert?.name ? `revert ${e.revert.name}()` : (e.shortMessage ?? String(e)).slice(0, 120);
+    if (e.revert?.name) return `revert ${e.revert.name}()`;
+    throw e;
   }
 }
 
@@ -110,7 +117,7 @@ for (const lane of [LANES.OWNERSHIP, LANES.PARAMETER, LANES.EMERGENCY]) {
   }
 }
 
-const p = new JsonRpcProvider(EVM_RPC);
+const p = new ReadProvider(EVM_RPC);
 const from = Wallet.createRandom().address;
 // Minimal ABIs, so this runs from a fresh clone without compiling evm/.
 const b = new EvmContract(D.evm.broadcaster, [
@@ -182,18 +189,27 @@ const ledger = await latestLedger();
 console.log(`Writ challenge on Stellar testnet ledger ${ledger}, attacker ${attacker.publicKey()} (no keys from .env)\n`);
 // Five at a time: quick, and gentle on the public RPCs.
 const results: { attack: string; call: string; refused: boolean; error: string | null }[] = [];
+let unanswered = 0;
 for (let i = 0; i < attempts.length; i += 5) {
   const batch = attempts.slice(i, i + 5);
-  const errors = await Promise.all(batch.map((a) => a.run().catch((e) => `script error: ${String(e).slice(0, 100)}`)));
+  const errors = await Promise.all(batch.map((a) => a.run().catch((e) => new Error(String(e?.shortMessage ?? e?.message ?? e).slice(0, 100)))));
   batch.forEach((a, j) => {
     const error = errors[j];
-    const refused = error !== null && !error.startsWith("script error");
-    results.push({ attack: a.attack, call: a.call, refused, error: error ? explain(error) : null });
-    console.log(`${refused ? "refused " : "ALLOWED "} ${a.attack.padEnd(48)} ${error ? explain(error) : "went through"}`);
+    if (error instanceof Error) {
+      unanswered++;
+      console.log(`no answer ${a.attack.padEnd(47)} ${error.message}`);
+      return;
+    }
+    results.push({ attack: a.attack, call: a.call, refused: error !== null, error: error && explain(error) });
+    console.log(`${error ? "refused " : "ALLOWED "} ${a.attack.padEnd(48)} ${error ? explain(error) : "went through"}`);
   });
 }
 const allowed = results.filter((r) => !r.refused).length;
-console.log(`\n${results.length - allowed} of ${results.length} attempts refused.`);
+console.log(`\n${results.length - allowed} of ${attempts.length} attempts refused.`);
+if (unanswered) {
+  console.log(`${unanswered} got no answer from the public RPC, which says nothing about the contracts. Run it again, or set STELLAR_RPC or EVM_RPC. Nothing was recorded.`);
+  process.exit(1);
+}
 
 mkdirSync(join(ROOT, "evidence"), { recursive: true });
 writeFileSync(

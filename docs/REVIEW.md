@@ -5,7 +5,7 @@ This is our own review of Writ, not an external audit. It was done in three pass
 - The second, on 23 Dec 2026, found items 1 to 7 and led to v3.
 - The third, later on 23 Dec, reviewed the v3 fixes themselves. It found items 8 to 12 and led to v4. Item 8 was a hole that the fix for item 7 opened.
 
-Item 13 is a bug in our own attack script, found after v4 was live.
+Items 13 and 14 are bugs in our own attack script, found after v4 was live.
 
 The severities are our own judgement.
 
@@ -25,6 +25,7 @@ The severities are our own judgement.
 | 11 | The GitHub workflows had no `permissions` block, so their token took the repository default. | Low | Both workflows now ask for `contents: read` only. | - |
 | 12 | The Agent's instance TTL was only extended in `execute`, so a long run of rejected messages could let it archive. | Low | `decode` extends it too. Archived entries can be restored by anyone, so this was never permanent. | - |
 | 13 | `scripts/challenge.ts` meant to sign with the attacker's own account, but a wrong field check dropped that signature too. A call that needs only the caller's signature would have been shown as refused, so the Stellar half of the earlier results proved less than we said. The contracts were not affected. | Medium | The check is fixed. The script now starts with a control, a call the attacker is allowed to make, and stops if that call is refused. All 27 attempts, run again on v4, are still refused. | the control in `scripts/challenge.ts` |
+| 14 | `scripts/challenge.ts` counted any error from the Arbitrum Sepolia RPC as a refusal, so a busy RPC could look like a contract saying no. On the Stellar side a busy RPC did the opposite and was printed as `ALLOWED`. The contracts were not affected, and every refusal in the runs we committed names the contract's own error. | Medium | Only an error from a contract counts as a refusal. The scripts ask a busy RPC again, and an attempt that still gets no answer is reported as that and nothing is recorded. | run against an RPC that fails on purpose |
 
 `npm run challenge` tries 27 ways to take control of the live deployment without keys. Its last result is in `evidence/challenge.json`.
 

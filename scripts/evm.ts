@@ -2,10 +2,22 @@
 import "dotenv/config";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { JsonRpcProvider, Wallet } from "ethers";
-import { ROOT } from "./lib.ts";
+import { JsonRpcProvider, Wallet, type JsonRpcPayload } from "ethers";
+import { ROOT, retry } from "./lib.ts";
 
 export const EVM_RPC = process.env.EVM_RPC ?? "https://sepolia-rollup.arbitrum.io/rpc";
+
+/** For reads: asks again when the public RPC is busy. A revert is an answer and is passed on. */
+export class ReadProvider extends JsonRpcProvider {
+  async _send(payload: JsonRpcPayload | JsonRpcPayload[]) {
+    return retry(async () => {
+      const results = await super._send(payload);
+      const busy = results.find((r: any) => r.error && !r.error.data && !/revert/i.test(r.error.message)) as any;
+      if (busy) throw new Error(busy.error.message);
+      return results;
+    });
+  }
+}
 
 export function artifact(name: string) {
   const a = JSON.parse(readFileSync(join(ROOT, "evm", "artifacts", "contracts", `${name}.sol`, `${name}.json`), "utf8"));
