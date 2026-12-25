@@ -222,38 +222,53 @@ async function settle() {
 
 // ---------- one vote, start to end ----------
 
-async function castVote(choice: number) {
+const KEEP = "writ-vote";
+/** Remembers the vote in this tab, so a refresh can carry on with it. Storage can be blocked; the vote works without. */
+function keep(vote: { m: Mine; tx: string; at: number } | null) {
+  try {
+    if (vote) sessionStorage.setItem(KEEP, JSON.stringify(vote));
+    else sessionStorage.removeItem(KEEP);
+  } catch {}
+}
+
+/** Signs a ballot with a one-time key and returns the relay's transaction. */
+async function sendBallot(m: Mine): Promise<string> {
+  let v = await read();
+  if (v.closesAt && now() >= v.closesAt) {
+    // The last visitor left before their round was closed.
+    await closeRound();
+    v = await read();
+  }
+  if (!v.closesAt && now() < v.nextOpensAt) throw new Error("NotOpenYet");
+  m.round = v.round;
+  m.feeBefore = v.fee;
+  const { Wallet } = await import("ethers");
+  const signature = await Wallet.createRandom().signTypedData(
+    { name: "Writ Open Ballot", version: "1", chainId: 421614, verifyingContract: O!.ballot },
+    { Ballot: [{ name: "round", type: "uint64" }, { name: "choice", type: "uint8" }] },
+    { round: m.round, choice: m.choice },
+  );
+  return relay({ round: m.round, choice: m.choice, signature });
+}
+
+/** Follows a vote to the pool. After a refresh, `sent` is the ballot that is already on its way. */
+async function castVote(m: Mine, sent?: string) {
   if (mine && !finished()) return;
   error = "";
-  const m: Mine = { round: view!.round, choice, feeBefore: view!.fee };
   mine = m;
   // Show this round from the click on, not the last one's finished steps, until the next read.
-  if (view!.shown !== m.round) view = { ...view!, shown: m.round, tally: [0, 0, 0], closed: null, item: null };
+  if (view && view.shown !== m.round) view = { ...view, shown: m.round, tally: [0, 0, 0], closed: null, item: null };
   paint();
   try {
-    let v = await read();
-    if (v.closesAt && now() >= v.closesAt) {
-      // The last visitor left before their round was closed.
-      await closeRound();
-      v = await read();
-    }
-    if (!v.closesAt && now() < v.nextOpensAt) throw new Error("NotOpenYet");
-    m.round = v.round;
-    m.feeBefore = v.fee;
     void fund().catch(() => {}); // settle() asks again if this fails
-    const { Wallet } = await import("ethers");
-    const signature = await Wallet.createRandom().signTypedData(
-      { name: "Writ Open Ballot", version: "1", chainId: 421614, verifyingContract: O!.ballot },
-      { Ballot: [{ name: "round", type: "uint64" }, { name: "choice", type: "uint8" }] },
-      { round: m.round, choice },
-    );
-    const tx = await relay({ round: m.round, choice, signature });
+    const tx = sent ?? (await sendBallot(m));
+    keep({ m, tx, at: now() });
     await mined(tx);
     m.voteTx = tx;
     await refresh();
     // The ballot is on chain now, so a read that fails is only a reason to read again.
     while (((await read().catch(() => null))?.round ?? m.round) === m.round) {
-      if (view!.closesAt && now() > view!.closesAt + 1) await closeRound();
+      if (view?.closesAt && now() > view.closesAt + 1) await closeRound();
       await sleep(1500);
     }
     m.sentAt = now();
@@ -268,6 +283,15 @@ async function castVote(choice: number) {
     if (!m.sentAt) mine = null;
     await refresh();
   }
+  keep(null);
+}
+
+/** Picks up a vote from before a refresh. A round takes under three minutes, so an older one is over. */
+function resume() {
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(KEEP) ?? "null");
+    if (kept && now() - kept.at < 900) void castVote(kept.m, kept.tx);
+  } catch {}
 }
 
 const finished = () => !!view?.item && view.item.status !== "Queued" && view.shown === mine?.round;
@@ -397,11 +421,12 @@ async function watch() {
 }
 
 export function installBallot(root: HTMLElement) {
+  if (O?.ballot) resume();
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && document.querySelector("[data-ballot]")) void refresh();
   });
   root.addEventListener("click", (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-vote]");
-    if (b && b.getAttribute("aria-disabled") !== "true" && view) void castVote(Number(b.dataset.vote));
+    if (b && b.getAttribute("aria-disabled") !== "true" && view) void castVote({ round: view.round, choice: Number(b.dataset.vote), feeBefore: view.fee });
   });
 }
