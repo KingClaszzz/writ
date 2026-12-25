@@ -36,6 +36,7 @@ function msgId(raw: string) {
   const parts = raw.toLowerCase().split("-");
   const ver = parts.length > 2 ? `${parts.shift()}-` : "";
   let [lane, nonce] = parts;
+  if (nonce === undefined) return raw.toLowerCase();
   if (/^\d$/.test(lane) && LANES[Number(lane)]) lane = LANES[Number(lane)].toLowerCase();
   return `${ver}${lane}-${nonce}`;
 }

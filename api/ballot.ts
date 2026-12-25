@@ -4,7 +4,7 @@
 // It pays the gas and nothing else. The ballot contract checks every rule, so this key has no power
 // over a vote: anyone can send the same two calls from an account of their own.
 import { readFileSync } from "node:fs";
-import { Contract, JsonRpcProvider, NonceManager, Wallet } from "ethers";
+import { Contract, FetchRequest, JsonRpcProvider, Wallet } from "ethers";
 
 const ABI = [
   "function vote(uint64 round, uint8 choice, bytes signature)",
@@ -24,16 +24,50 @@ const say = (status: number, body: Record<string, unknown>) => Response.json(bod
 
 export const OPTIONS = () => new Response(null, { status: 204, headers: CORS });
 
-let ballot: Contract | null = null;
-function contract(): Contract | null {
+const RPCS = [process.env.EVM_RPC ?? "https://sepolia-rollup.arbitrum.io/rpc", "https://arbitrum-sepolia-rpc.publicnode.com"];
+
+let ballots: Contract[] | null = null;
+/** The ballot through each RPC, the main one first. */
+function contracts(): Contract[] | null {
   const key = process.env.BALLOT_RELAY_KEY;
   if (!key) return null;
-  if (!ballot) {
+  if (!ballots) {
     const { open } = JSON.parse(readFileSync(new URL("../deployments/testnet.json", import.meta.url), "utf8"));
-    const provider = new JsonRpcProvider(process.env.EVM_RPC ?? "https://sepolia-rollup.arbitrum.io/rpc", 421614, { staticNetwork: true });
-    ballot = new Contract(open.ballot, ABI, new NonceManager(new Wallet(key, provider)));
+    ballots = RPCS.map((url) => {
+      const rpc = new FetchRequest(url);
+      rpc.timeout = 5000;
+      rpc.setThrottleParams({ maxAttempts: 2 });
+      return new Contract(open.ballot, ABI, new Wallet(key, new JsonRpcProvider(rpc, 421614, { staticNetwork: true })));
+    });
   }
-  return ballot;
+  return ballots;
+}
+
+let turn: Promise<unknown> = Promise.resolve();
+/** Runs one send at a time, so two ballots that arrive together do not take the same nonce. */
+function inTurn<T>(job: () => Promise<T>): Promise<T> {
+  const run = turn.then(job);
+  turn = run.catch(() => {});
+  return run;
+}
+/** The nonce after this instance's last send. An RPC can lag behind it for a moment. */
+let nextNonce = 0;
+async function send(ballot: Contract, fn: string, args: unknown[]): Promise<string> {
+  const nonce = Math.max(nextNonce, await (ballot.runner as Wallet).getNonce("pending"));
+  nextNonce = 0; // trust the chain again if this send fails
+  const tx = await ballot.getFunction(fn).send(...args, { nonce });
+  nextNonce = nonce + 1;
+  return tx.hash;
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/** A hash is not proof: an RPC can take a transaction and drop it. Waits until it is in a block. */
+async function landed(ballot: Contract, tx: string): Promise<boolean> {
+  for (let i = 0; i < 10; i++) {
+    if (await ballot.runner!.provider!.getTransactionReceipt(tx).catch(() => null)) return true;
+    await sleep(300);
+  }
+  return false;
 }
 
 function parse(b: any): { fn: "vote" | "close"; args: unknown[] } | null {
@@ -52,30 +86,27 @@ export async function POST(request: Request): Promise<Response> {
     call = parse(JSON.parse(text));
   } catch {}
   if (!call) return say(400, { error: "BadRequest" });
-  const c = contract();
-  if (!c) return say(503, { error: "NoRelayKey" });
-
-  // A call the contract would refuse is caught here, before it costs gas.
-  const fn = c.getFunction(call.fn);
-  try {
-    await fn.staticCall(...call.args);
-  } catch (e: any) {
-    if (e?.revert?.name) return say(409, { error: e.revert.name });
-    console.error("ballot simulation failed:", e?.shortMessage ?? e?.code);
-    return say(502, { error: "RpcFailed" });
-  }
-  // Another instance of this function may have used the same nonce, so try once more with a fresh one.
-  for (let i = 0; ; i++) {
+  const all = contracts();
+  if (!all) return say(503, { error: "NoRelayKey" });
+  const { fn, args } = call;
+  let tx = "";
+  // Another instance of this function can take the nonce first, and an RPC can be busy. Both pass, so ask again.
+  for (let i = 0; i < 5; i++) {
+    const ballot = all[i % all.length];
     try {
-      (c.runner as NonceManager).reset();
-      const tx = await fn.send(...call.args);
-      return say(200, { tx: tx.hash });
+      // A call the contract would refuse is caught here, before it costs gas.
+      await ballot.getFunction(fn).staticCall(...args);
+      tx = await inTurn(() => send(ballot, fn, args));
+      if (await landed(ballot, tx)) return say(200, { tx });
+      nextNonce = 0;
+      console.error(`ballot ${fn} was dropped:`, tx);
     } catch (e: any) {
+      if (tx && e?.revert?.name === "AlreadyVoted") return say(200, { tx }); // the earlier send landed after all
       if (e?.revert?.name) return say(409, { error: e.revert.name });
-      const retry = i === 0 && ["NONCE_EXPIRED", "REPLACEMENT_UNDERPRICED"].includes(e?.code);
-      if (retry) continue;
-      console.error("ballot send failed:", e?.shortMessage ?? e?.code);
-      return say(e?.code === "INSUFFICIENT_FUNDS" ? 503 : 502, { error: e?.code === "INSUFFICIENT_FUNDS" ? "RelayOutOfGas" : "RpcFailed" });
+      console.error(`ballot ${fn} failed:`, e?.shortMessage ?? e?.code);
+      if (e?.code === "INSUFFICIENT_FUNDS") return say(503, { error: "RelayOutOfGas" });
+      await sleep(100 + Math.random() * 400);
     }
   }
+  return say(502, { error: "RpcFailed" });
 }

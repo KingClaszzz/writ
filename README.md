@@ -112,12 +112,12 @@ Curve has not asked for Writ. The Curve DAO has no public thread about governing
 The votes in the next section were cast by our own key. The open vote is for everyone else. It is a second Writ on testnet, with the same Relayer and Agent wasm and the same Broadcaster code, and with its own Curve factory and pool. Its PARAMETER lane belongs to [`OpenBallot`](evm/contracts/OpenBallot.sol), where any address can sign one ballot per round.
 
 1. You pick one of three fees. The browser tab makes a one-time key and signs the ballot (EIP-712).
-2. [`api/ballot.ts`](api/ballot.ts) puts the ballot on Arbitrum Sepolia and pays the gas. It has no other power, and anyone can call the contract directly.
+2. [`api/ballot.ts`](api/ballot.ts) puts the ballot on Arbitrum Sepolia, pays the gas and answers once the ballot is in a block. It has no other power, and anyone can call the contract directly.
 3. The round closes 30 seconds after its first ballot. The ballot contract sends the winning call to Stellar and pays LayerZero from its own balance.
 4. The Relayer checks the message and holds it for 60 seconds, the shortest delay it allows.
 5. Your tab runs it with a Stellar account that friendbot funded. If LayerZero's executor has not delivered after 90 seconds, the tab delivers it too.
 
-The first 16 rounds were ours, to test it. From the close on Arbitrum Sepolia, they arrived on Stellar after 22 to 35 seconds and ran after 92 to 270 seconds (`evidence/open.json`). The four slowest are rounds whose voter's tab stopped early: we closed it in rounds 2 and 11, a bug in the page stopped it in round 5, and in round 14 the page was reloaded halfway. The bug is fixed, and a vote now carries on after a refresh. Each time the next voter's tab ran them.
+Rounds 1 to 24 are not a sign of outside use. We cast them to test it, apart from round 17, which we did not log. In rounds 19 to 23 we sent up to 12 ballots at once, so those tallies are not visitors. From the close on Arbitrum Sepolia, results arrived on Stellar after 17 to 35 seconds. When the voter's tab stayed open, the pool changed after 87 to 105 seconds. In rounds 2, 5, 11, 14, 20, 22 and 23 no tab was left to run it, because we closed or reloaded it, sent the ballots by script, or hit a page bug that is now fixed. The next voter's tab ran those. Every round is in `evidence/open.json`.
 
 Nobody can change how it works: the Relayer and the Broadcaster have no owner, the three calls on the ballot were fixed at deploy, and the Agent is the only admin of that factory. `npm run status` checks this. `npm run open -- rounds` reads every round from both chains into `evidence/open.json`, without keys.
 

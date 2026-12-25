@@ -1,5 +1,5 @@
 {
-  "readAt": "2026-12-24T18:53:01.950Z",
+  "readAt": "2026-12-25T06:35:55.544Z",
   "ballot": "0x74c181238dd984505880623a276503c86f66E095",
   "relayer": "CALWOEUAVICMKTBL3MM3YBX3VZLTZWQINGFADBAH6O25XPTO463EB7SL",
   "rounds": [
@@ -226,6 +226,118 @@
       "status": "Executed",
       "arrivedAfterSeconds": 28,
       "doneAfterSeconds": 98
+    },
+    {
+      "round": 17,
+      "tally": [
+        0,
+        0,
+        1
+      ],
+      "fee": "10000000",
+      "closeTx": "0x749f64fcaeefd284bd2fd9e6814696987b736d29caae198e03c43f3b4ffde242",
+      "sentAt": "2026-12-24T20:30:50.000Z",
+      "status": "Executed",
+      "arrivedAfterSeconds": 29,
+      "doneAfterSeconds": 94
+    },
+    {
+      "round": 18,
+      "tally": [
+        1,
+        0,
+        0
+      ],
+      "fee": "1000000",
+      "closeTx": "0xf5f271ceefb2f5a1cd7fc206f02bb1b62318e7b319716cf2f1b1b0317b8dfcfd",
+      "sentAt": "2026-12-25T06:00:11.000Z",
+      "status": "Executed",
+      "arrivedAfterSeconds": 28,
+      "doneAfterSeconds": 93
+    },
+    {
+      "round": 19,
+      "tally": [
+        1,
+        1,
+        0
+      ],
+      "fee": "1000000",
+      "closeTx": "0x55c950d00905481ffcb664e4cea3f4add86fd65af6d4098e0985174873c6f77e",
+      "sentAt": "2026-12-25T06:16:07.000Z",
+      "status": "Executed",
+      "arrivedAfterSeconds": 27,
+      "doneAfterSeconds": 97
+    },
+    {
+      "round": 20,
+      "tally": [
+        4,
+        4,
+        4
+      ],
+      "fee": "1000000",
+      "closeTx": "0xd347dc3d12f75201e422334fa4084dfc57c80a8c659c494291392fd233712c40",
+      "sentAt": "2026-12-25T06:18:51.000Z",
+      "status": "Executed",
+      "arrivedAfterSeconds": 28,
+      "doneAfterSeconds": 253
+    },
+    {
+      "round": 21,
+      "tally": [
+        0,
+        0,
+        1
+      ],
+      "fee": "10000000",
+      "closeTx": "0xc2ecbc76e80fba495f83db05cf523899db36b2c2a194e676414d4db63defb540",
+      "sentAt": "2026-12-25T06:22:57.000Z",
+      "status": "Executed",
+      "arrivedAfterSeconds": 17,
+      "doneAfterSeconds": 87
+    },
+    {
+      "round": 22,
+      "tally": [
+        4,
+        3,
+        3
+      ],
+      "fee": "1000000",
+      "closeTx": "0xe1f48752432780f02d58087948ce357a3c054f95b74a919601338bc398fff6d6",
+      "sentAt": "2026-12-25T06:28:12.000Z",
+      "status": "Executed",
+      "arrivedAfterSeconds": 22,
+      "doneAfterSeconds": 347
+    },
+    {
+      "round": 23,
+      "tally": [
+        2,
+        2,
+        2
+      ],
+      "fee": "1000000",
+      "closeTx": "0x9135d79be95e0b5b6e62ed57f47ac4717cd357a40906ecfb7ed484b3e87327dd",
+      "sentAt": "2026-12-25T06:30:50.000Z",
+      "status": "Executed",
+      "arrivedAfterSeconds": 24,
+      "doneAfterSeconds": 194
+    },
+    {
+      "round": 24,
+      "tally": [
+        0,
+        2,
+        0
+      ],
+      "fee": "4000000",
+      "closeTx": "0x1e99accdd608f92df57fb58307cd697ef879675c7fff4ab3c5894dea905df329",
+      "sentAt": "2026-12-25T06:33:51.000Z",
+      "status": "Executed",
+      "arrivedAfterSeconds": 23,
+      "doneAfterSeconds": 88
     }
   ]
 }
