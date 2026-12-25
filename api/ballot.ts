@@ -63,7 +63,7 @@ async function send(ballot: Contract, fn: string, args: unknown[]): Promise<stri
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** A hash is not proof: an RPC can take a transaction and drop it. Waits until it is in a block. */
 async function landed(ballot: Contract, tx: string): Promise<boolean> {
-  for (let i = 0; i < 10; i++) {
+  for (const end = Date.now() + 4000; Date.now() < end; ) {
     if (await ballot.runner!.provider!.getTransactionReceipt(tx).catch(() => null)) return true;
     await sleep(300);
   }
@@ -90,8 +90,10 @@ export async function POST(request: Request): Promise<Response> {
   if (!all) return say(503, { error: "NoRelayKey" });
   const { fn, args } = call;
   let tx = "";
-  // Another instance of this function can take the nonce first, and an RPC can be busy. Both pass, so ask again.
-  for (let i = 0; i < 5; i++) {
+  // Every instance of this function sends from the same key, so another one can take the nonce first. An RPC can also
+  // be busy. Both pass, so ask again for as long as the 30 seconds of this function allow, a little later each time.
+  const until = Date.now() + 18_000;
+  for (let i = 0; Date.now() < until; i++) {
     const ballot = all[i % all.length];
     try {
       // A call the contract would refuse is caught here, before it costs gas.
@@ -105,7 +107,7 @@ export async function POST(request: Request): Promise<Response> {
       if (e?.revert?.name) return say(409, { error: e.revert.name });
       console.error(`ballot ${fn} failed:`, e?.shortMessage ?? e?.code);
       if (e?.code === "INSUFFICIENT_FUNDS") return say(503, { error: "RelayOutOfGas" });
-      await sleep(100 + Math.random() * 400);
+      await sleep(Math.random() * Math.min(300 * (i + 1), 2000));
     }
   }
   return say(502, { error: "RpcFailed" });
