@@ -31,6 +31,20 @@ Every row comes from `evidence/runs.json`, which `scripts/vote.ts` writes when a
   - The v4 take-over hit the same refusal on 23 Dec: "Gas limit exceeded: simulated 10723466 stroops > profiled 6806422 stroops" (LayerZero Scan, guid `0x4b5c6e…b0bb`). The DVN had verified it, so we delivered it the same way, 17 minutes after it was sent.
 - **The v2 `ramp_a` never ran.** It was queued before Curve's minimum ramp time had passed, so Curve refused it with `StateRampTooSoon` (10203), and it held the v2 PARAMETER lane. Curve's admin then moved to v3, so the v2 Agent can no longer make the call: `runs.json` records the last attempt failing with missing authorization. Anyone can expire it after its deadline, 30 Dec 2026 02:10 UTC. This is item 1 in [docs/REVIEW.md](REVIEW.md): v3 keeps PARAMETER messages for one day, and `vote.ts` now runs every call as the Agent before it starts a vote.
 
+The dashboard has a page for every message, with each step, its time and its transaction. This is the fee change:
+
+[![The dashboard page for the fee change: voted, verified, queued, executed and changed, each with its time and transaction. The pool fee goes from 0.01% to 0.02%.](img/fee-change.png)](https://writ-web.vercel.app/#/app/m/v3-parameter-0)
+
+## The open vote
+
+The [live page](https://writ-web.vercel.app) runs on a second deployment, under `open` in `deployments/testnet.json`: the same Relayer and Agent wasm, the same Broadcaster code, and its own Curve factory and pool. Its PARAMETER lane belongs to [`OpenBallot`](../evm/contracts/OpenBallot.sol). If LayerZero's executor has not delivered a result after 90 seconds, the voter's tab delivers it.
+
+Rounds 1 to 31 are not a sign of outside use. We cast them to test it, apart from round 17, which we did not log. Round 30 is the vote in the [demo video](https://youtu.be/6Fl6CN9OmhU). In rounds 19 to 23, 25, 26, 28 and 31 we sent up to 12 ballots at once, so those tallies are not visitors. From the close on Arbitrum Sepolia, results arrived on Stellar after 17 to 35 seconds. When the voter's tab stayed open, the pool changed after 87 to 105 seconds. In rounds 2, 5, 11, 14, 20, 22, 23, 26 and 28 no tab was left to run it, because we closed or reloaded it, sent the ballots by script, or hit a page bug that is now fixed. The next voter's tab ran those. Every round is in `evidence/open.json`.
+
+Nobody can change how it works: the Relayer and the Broadcaster have no owner, the three calls on the ballot were fixed at deploy, and the Agent is the only admin of that factory. `npm run status` checks this. `npm run open -- rounds` reads every round from both chains into `evidence/open.json`, without keys.
+
+It runs on testnet ETH and stops when that runs out; anyone can top up the ballot contract.
+
 ## Upgrading Writ: v2 to v3 to v4
 
 Writ's settings are fixed at deploy, so a new version means a new Relayer and Agent. On 23 Dec we did this twice, each time after a pass of our own review ([docs/REVIEW.md](REVIEW.md)). Curve's admin moved across with two votes each time, without the multisig:

@@ -72,18 +72,23 @@ Delays are minutes so the demo can be recorded. A production deployment would us
 
 Soroban refuses re-entry at any depth, so Curve's pattern of an Agent calling back into its Relayer to reconfigure it is impossible here. Writ's own settings (delays, guardian, scope table) are fixed at deploy. Changing them means deploying a new Agent and Relayer and moving the factory admin to the new Agent with two OWNERSHIP decisions: `commit_transfer_ownership(new agent)` through the old path, then `accept_transfer_ownership()` through the new one (`npm run retire`, deploy, `npm run vote -- move-admin <agent> --previous`, then `npm run vote -- take-over` or `accept-ownership`). This path ran on testnet twice on 23 Dec 2026, from v2 to v3 and from v3 to v4; all four votes are in `evidence/runs.json`.
 
-## Who can do what after setup
+## Every privileged role
 
-| Power | Holder |
-|---|---|
-| Change Curve fees and A | PARAMETER or OWNERSHIP vote, after the delay |
-| Stop an A ramp | EMERGENCY lane (one key on testnet), no delay |
-| Move the Curve factory admin | OWNERSHIP vote, after the delay |
-| Stop a queued decision | Guardian, before its eta only |
-| Change the Broadcaster's peer or LayerZero config | OWNERSHIP Governor |
-| Change the Relayer's peer or LayerZero config | nobody: owner renounced, delegate removed |
+This is our answer to SDF's "Public documentation of every privileged role". The dashboard's Keys page reads each holder live.
 
-`npm run status` checks each of these against testnet state.
+| Role | What it can do | Held by on testnet | What limits it |
+|---|---|---|---|
+| OWNERSHIP vote | The 9 OWNERSHIP calls on the Curve factory and pool, which include registering new pool code: full factory control | OWNERSHIP Governor `0xcA15…9149` | 15 min delay on Stellar, guardian veto, scope table |
+| PARAMETER vote | Pool fee and amplification | PARAMETER Governor `0xAE59…649e` | 5 min delay, guardian veto, scope table |
+| EMERGENCY key | `stop_ramp_a` only | `0xb5D8…dd0E` | Scope table: one function that can only stop a change. One key can still stop every A ramp the DAO passes |
+| Guardian | Cancel a queued message before its eta; skip a stuck LayerZero nonce once a later one is verified | `GDWB…XICK` | Cannot start, change or speed up anything; a skipped message can be resent by anyone |
+| Writ Agent | Admin of the Curve factory and pool; receives the pool's admin fees | `CDYJ…Z52F` | Acts only when the Relayer calls it |
+| Relayer LayerZero owner and delegate | Change peer or LayerZero config | nobody (renounced) | none needed |
+| Broadcaster owner and delegate | Change peer or LayerZero config on the EVM side | OWNERSHIP Governor | Only through an OWNERSHIP vote. Such a vote could stop all three lanes from Arbitrum, without the Stellar delay or the guardian; it cannot forge a message, because the Relayer's peer is fixed |
+| Delays, scopes, guardian | Change Writ's own settings | nobody | Changing them needs a new deployment and two OWNERSHIP votes, as done from v2 to v3 and from v3 to v4 |
+| Executor | Run or expire a message once it is due | anyone | Cannot change what runs or when |
+
+`npm run status` checks these against testnet state.
 
 ## Handover
 
